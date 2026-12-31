@@ -1,0 +1,3745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>المدرس التفاعلي لقواعد اللغة الإنجليزية — الوحدات 1–4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Briefing style) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #8a5a00;
+      --warning-bg: #fbf2d8;
+      --focus: #1f4e5f;
+
+      /* Data & grammar token series */
+      --data-1: #1f4e5f;
+      --data-2: #b87700;
+      --data-3: #2b6e52;
+      --data-4: #9b3b2c;
+      --data-context: #c4bfb2;
+
+      /* Grammar token chip fills */
+      --tok-subj-bg: #e7eff2;
+      --tok-aux-bg: #fbf0d2;
+      --tok-verb-bg: #e5f2ec;
+      --tok-comp-bg: #f8ebe8;
+      --backdrop-scrim: rgba(23, 24, 26, 0.45);
+
+      /* Fonts */
+      --font-headline: 'Cairo', 'Source Serif 4', 'IBM Plex Sans Arabic', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03125rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: 0em;
+      --label-tracking: 0.04em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    html[dir="ltr"] {
+      --font-headline: 'Source Serif 4', 'Cairo', serif;
+      --font-body: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'Geist Mono', 'IBM Plex Sans Arabic', monospace;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.07em;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top utility bar (non-sticky header rule respected; nav bar is a clean div) */
+    .topbar {
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--control-border);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .menu-toggle-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Shell layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      max-width: 1380px;
+      margin: 0 auto;
+      min-height: calc(100vh - 64px);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface-container);
+      border-inline-end: var(--card-border);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .progress-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    .progress-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .nav-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      text-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.65rem 0.75rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-item-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+    .nav-item-btn.active {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      box-shadow: inset 3px 0 0 var(--primary-container);
+    }
+    html[dir="rtl"] .nav-item-btn.active {
+      box-shadow: inset -3px 0 0 var(--primary-container);
+    }
+
+    .nav-item-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--secondary);
+      background: var(--surface-container-high);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .nav-item-btn.active .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .nav-item-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .nav-item-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .nav-item-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .nav-badge-done {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-bg);
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .subnav-links {
+      list-style: none;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      padding: 0;
+      padding-inline-start: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-inline-start: 1px solid var(--outline-variant);
+    }
+
+    .subnav-link-btn {
+      width: 100%;
+      text-align: start;
+      border: none;
+      background: transparent;
+      padding: 0.35rem var(--space-sm);
+      min-height: 44px;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--badge-radius);
+    }
+    .subnav-link-btn:hover {
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .sidebar-actions {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Main Content Canvas */
+    .main-canvas {
+      padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .hero-header {
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .callout-warn {
+      background: var(--warning-bg);
+      border-inline-start: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .callout-error {
+      background: var(--error-bg);
+      border-inline-start: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .callout-positive {
+      background: var(--positive-bg);
+      border-inline-start: 4px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--control-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover {
+      background: var(--tag-warm-bg);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+
+    /* Bilingual display */
+    .bi-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .bi-ar {
+      display: block;
+      color: inherit;
+    }
+    .bi-en {
+      display: block;
+      font-family: var(--font-latin);
+      font-size: 0.9em;
+      color: var(--on-surface-variant);
+      direction: ltr;
+      text-align: left;
+    }
+    .hero-title .bi-en, .section-heading .bi-en {
+      font-size: 0.72em;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    table.grammar-table th {
+      text-align: start;
+      padding: 0.7rem 0.85rem;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    table.grammar-table td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.grammar-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Grammar token colors */
+    .tok-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+    }
+    .tok {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-latin);
+      font-weight: 600;
+      direction: ltr;
+      border: 1px solid transparent;
+    }
+    .tok-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      opacity: 0.9;
+      font-family: var(--font-body);
+    }
+    .tok-subj {
+      background: var(--tok-subj-bg);
+      color: var(--data-1);
+      border-color: var(--data-1);
+    }
+    .tok-aux {
+      background: var(--tok-aux-bg);
+      color: var(--tertiary);
+      border-color: var(--data-2);
+    }
+    .tok-verb {
+      background: var(--tok-verb-bg);
+      color: var(--data-3);
+      border-color: var(--data-3);
+    }
+    .tok-comp {
+      background: var(--tok-comp-bg);
+      color: var(--data-4);
+      border-color: var(--data-4);
+    }
+
+    .sentence-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .tok-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      direction: ltr;
+      justify-content: flex-start;
+    }
+    .example-trans {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Pronoun Switcher Simulator */
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .sim-stage {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-explain {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Interactive Timeline */
+    .timeline-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-svg-wrap {
+      width: 100%;
+      min-height: 170px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .timeline-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Exercises & Quiz */
+    .exercise-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .exercise-card.is-correct {
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    html[dir="rtl"] .exercise-card.is-correct {
+      box-shadow: inset -3px 0 0 var(--positive);
+    }
+    .exercise-card.is-wrong {
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    html[dir="rtl"] .exercise-card.is-wrong {
+      box-shadow: inset -3px 0 0 var(--error);
+    }
+
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .ex-type-tag {
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .ex-prompt {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0;
+    }
+    .en-line {
+      font-family: var(--font-latin);
+      direction: ltr;
+      text-align: left;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 1.02rem;
+      font-weight: 500;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-latin);
+      font-size: 0.98rem;
+    }
+    .text-input:focus {
+      border-color: var(--secondary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .mcq-opt-btn {
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: start;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .mcq-opt-btn.selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .mcq-opt-btn.opt-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .mcq-opt-btn.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      margin-top: var(--space-xs);
+    }
+    .feedback-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+    .feedback-err {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .unit-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+    }
+
+    .score-banner {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .inline-msg {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .mobile-drawer-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .menu-toggle-btn {
+        display: inline-flex;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        inset-inline-start: 0;
+        width: min(310px, 86vw);
+        z-index: 50;
+        overflow-y: auto;
+        border-inline-end: var(--section-rule);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-drawer-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: var(--backdrop-scrim);
+        z-index: 40;
+      }
+      .main-canvas {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .figure-card, .exercise-card, .timeline-box {
+        padding: var(--space-md);
+      }
+      .lang-btn {
+        padding: 0.4rem 0.55rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-brand">
+      <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" onclick="toggleSidebar()" aria-label="القائمة">
+        <i data-lucide="menu" width="20" height="20"></i>
+      </button>
+      <div>
+        <div class="brand-title" id="topbar-title">المدرس التفاعلي لقواعد اللغة الإنجليزية</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-group" role="group" aria-label="Language Mode">
+        <button type="button" class="lang-btn active" id="lang-btn-ar" onclick="setLanguage('ar')">العربية</button>
+        <button type="button" class="lang-btn" id="lang-btn-en" onclick="setLanguage('en')">English</button>
+        <button type="button" class="lang-btn" id="lang-btn-bi" onclick="setLanguage('bi')">ثنائي اللغة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-drawer-backdrop" id="drawer-backdrop" onclick="closeSidebar()"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="التنقل بين الوحدات"></aside>
+    <main class="main-canvas" id="main-canvas"></main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const STORAGE_VERSION = 1;
+
+    let appState = {
+      version: STORAGE_VERSION,
+      lang: `ar`,
+      activeView: `overview`,
+      timelineStep: {
+        unit1: 0,
+        unit2: 0,
+        unit3: 0,
+        unit4: `think`
+      },
+      simState: {
+        unit1: { pronoun: `I`, polarity: `aff`, scenario: 0 },
+        unit2: { pronoun: `I`, polarity: `aff`, scenario: 0 },
+        unit3: { pronoun: `I`, mode: `temp`, scenario: 0 },
+        unit4: { verb: `think`, mode: `state`, pronoun: `I` }
+      },
+      decisionQ1: `yes`,
+      decisionQ2: `no`,
+      exInputs: {},
+      exResults: {},
+      quizAnswers: {},
+      quizSubmitted: {},
+      examAnswers: {},
+      examSubmitted: false
+    };
+
+    function t(ar, en) {
+      if (appState.lang === `en`) return en;
+      if (appState.lang === `bi`) {
+        return `<span class="bi-wrap"><span class="bi-ar">${ar}</span><span class="bi-en" dir="ltr">${en}</span></span>`;
+      }
+      return ar;
+    }
+
+    function tInline(ar, en) {
+      if (appState.lang === `en`) return en;
+      if (appState.lang === `bi`) return `${ar} · ${en}`;
+      return ar;
+    }
+
+    function enSpan(text) {
+      return `<bdi dir="ltr" style="font-family: var(--font-latin); font-weight: 600;">${text}</bdi>`;
+    }
+
+    const UNITS_META = [
+      {
+        id: `overview`,
+        num: `00`,
+        arTitle: `نظرة عامة ومقارنة الأزمنة`,
+        enTitle: `Overview & Tense Map`,
+        arSub: `خريطة المنهج والمقارنة`,
+        enSub: `Course map & decision guide`
+      },
+      {
+        id: `unit1`,
+        num: `01`,
+        arTitle: `المضارع المستمر`,
+        enTitle: `Present Continuous`,
+        arSub: `Unit 1 · I am doing`,
+        enSub: `Unit 1 · I am doing`
+      },
+      {
+        id: `unit2`,
+        num: `02`,
+        arTitle: `المضارع البسيط`,
+        enTitle: `Present Simple`,
+        arSub: `Unit 2 · I do`,
+        enSub: `Unit 2 · I do`
+      },
+      {
+        id: `unit3`,
+        num: `03`,
+        arTitle: `المضارع المستمر والبسيط 1`,
+        enTitle: `Present Cont. & Simple 1`,
+        arSub: `Unit 3 · مؤقت مقابل دائم`,
+        enSub: `Unit 3 · Temp vs. Permanent`
+      },
+      {
+        id: `unit4`,
+        num: `04`,
+        arTitle: `المضارع المستمر والبسيط 2`,
+        enTitle: `Present Cont. & Simple 2`,
+        arSub: `Unit 4 · أفعال الحالة`,
+        enSub: `Unit 4 · State Verbs`
+      },
+      {
+        id: `exam`,
+        num: `05`,
+        arTitle: `الاختبار الشامل`,
+        enTitle: `Comprehensive Exam`,
+        arSub: `تقييم الوحدات 1–4`,
+        enSub: `Units 1–4 Assessment`
+      }
+    ];
+
+    const UNIT_SECTIONS = {
+      unit1: [
+        { id: `sec-concept`, ar: `المفهوم والموقف`, en: `Concept & Situation` },
+        { id: `sec-form`, ar: `التكوين والإملاء`, en: `Form & Spelling` },
+        { id: `sec-uses`, ar: `الاستخدامات والدلالات`, en: `Uses & Time Words` },
+        { id: `sec-timeline`, ar: `المخطط الزمني التفاعلي`, en: `Interactive Timeline` },
+        { id: `sec-sim`, ar: `محاكي الجمل والتحليل`, en: `Sentence Lab & Switcher` },
+        { id: `sec-exercises`, ar: `تمارين الكتاب التفاعلية`, en: `Book Exercises` },
+        { id: `sec-quiz`, ar: `اختبار الوحدة 1`, en: `Unit 1 Quiz` }
+      ],
+      unit2: [
+        { id: `sec-concept`, ar: `المفهوم والموقف`, en: `Concept & Situation` },
+        { id: `sec-form`, ar: `التكوين و Do/Does`, en: `Form & Do/Does` },
+        { id: `sec-uses`, ar: `الحقائق والتكرار والوعود`, en: `Uses & Speech Acts` },
+        { id: `sec-timeline`, ar: `المخطط الزمني التفاعلي`, en: `Interactive Timeline` },
+        { id: `sec-sim`, ar: `محاكي الجمل والتحليل`, en: `Sentence Lab & Switcher` },
+        { id: `sec-exercises`, ar: `تمارين الكتاب التفاعلية`, en: `Book Exercises` },
+        { id: `sec-quiz`, ar: `اختبار الوحدة 2`, en: `Unit 2 Quiz` }
+      ],
+      unit3: [
+        { id: `sec-concept`, ar: `المقارنة الجوهرية`, en: `Core Contrast` },
+        { id: `sec-form`, ar: `مؤقت مقابل دائم و Always`, en: `Temp vs. Perm & Always` },
+        { id: `sec-timeline`, ar: `المخطط الزمني المقارن`, en: `Comparative Timeline` },
+        { id: `sec-sim`, ar: `محاكي المقارنة`, en: `Contrast Switcher` },
+        { id: `sec-exercises`, ar: `تمارين الكتاب التفاعلية`, en: `Book Exercises` },
+        { id: `sec-quiz`, ar: `اختبار الوحدة 3`, en: `Unit 3 Quiz` }
+      ],
+      unit4: [
+        { id: `sec-concept`, ar: `أفعال الحالة (غير المستمرة)`, en: `State Verbs` },
+        { id: `sec-form`, ar: `أفعال ذات معنيين`, en: `Dual-Meaning Verbs` },
+        { id: `sec-timeline`, ar: `مستكشف أفعال الحالة`, en: `State Verb Explorer` },
+        { id: `sec-sim`, ar: `محاكي Think و Be`, en: `Think & Be Simulator` },
+        { id: `sec-exercises`, ar: `تمارين الكتاب التفاعلية`, en: `Book Exercises` },
+        { id: `sec-quiz`, ar: `اختبار الوحدة 4`, en: `Unit 4 Quiz` }
+      ]
+    };
+
+    const PRONOUNS = [`I`, `You`, `He`, `She`, `It`, `We`, `They`];
+
+    const SIM_DATA = {
+      unit1: {
+        scenarios: [
+          {
+            arLabel: `القيادة الآن (drive to work)`,
+            enLabel: `Driving now (drive to work)`,
+            base: `drive`, ing: `driving`, comp: `to work now`,
+            arTrans: `القيادة إلى العمل الآن`,
+            enNote: `Happening right at the moment of speaking.`
+          },
+          {
+            arLabel: `قراءة كتاب (read a good book)`,
+            enLabel: `In the middle (read a good book)`,
+            base: `read`, ing: `reading`, comp: `a good book at the moment`,
+            arTrans: `قراءة كتاب جيد في الوقت الحالي`,
+            enNote: `Started before now and not finished yet.`
+          },
+          {
+            arLabel: `تغيّر تدريجي (get better)`,
+            enLabel: `Changing trend (get better)`,
+            base: `get`, ing: `getting`, comp: `better at English this year`,
+            arTrans: `التحسن في اللغة الإنجليزية هذا العام`,
+            enNote: `Describing a change happening around now (note double t in getting).`
+          }
+        ]
+      },
+      unit2: {
+        scenarios: [
+          {
+            arLabel: `عمل دائم (work in a bank)`,
+            enLabel: `Permanent job (work in a bank)`,
+            base: `work`, sForm: `works`, comp: `in a bank`,
+            arTrans: `العمل في مصرف (حقيقة عامة/دائمة)`,
+            enNote: `General fact or permanent situation.`
+          },
+          {
+            arLabel: `عادة متكررة (study every evening)`,
+            enLabel: `Repeated habit (study every evening)`,
+            base: `study`, sForm: `studies`, comp: `every evening`,
+            arTrans: `الدراسة كل مساء (حذف y وإضافة ies مع المفرد)`,
+            enNote: `Repeated action. Consonant + y becomes -ies for he/she/it.`
+          },
+          {
+            arLabel: `الفعل المساعد والأساسي (do homework)`,
+            enLabel: `Main verb do (do homework)`,
+            base: `do`, sForm: `does`, comp: `homework after dinner`,
+            arTrans: `أداء الواجب المنزلي بعد العشاء`,
+            enNote: `Notice 'do' can be both the auxiliary (Do/Does) and the main verb!`
+          }
+        ]
+      },
+      unit3: {
+        scenarios: [
+          {
+            arLabel: `السكن (مؤقت مقابل دائم)`,
+            enLabel: `Living (temporary vs. permanent)`,
+            temp: { aux: `am/is/are`, verb: `living`, comp: `with some friends until Friday` },
+            perm: { verbBase: `live`, verbS: `lives`, comp: `in London all year round` },
+            arTemp: `إقامة مؤقتة مع أصدقاء حتى الجمعة (غير دائم)`,
+            arPerm: `إقامة دائمة في لندن طوال العام (وضع ثابت)`
+          },
+          {
+            arLabel: `العمل (اليوم مقابل غالباً)`,
+            enLabel: `Working (today vs. most of the time)`,
+            temp: { aux: `am/is/are`, verb: `working`, comp: `hard today` },
+            perm: { verbBase: `work`, verbS: `works`, comp: `hard most of the time` },
+            arTemp: `العمل بجد اليوم فقط (فترة مؤقتة حول الآن)`,
+            arPerm: `العمل بجد معظم الوقت (صفة وعادة عامة)`
+          },
+          {
+            arLabel: `كلمة Always (عادة مقابل إزعاج)`,
+            enLabel: `Always (every time vs. too often)`,
+            temp: { aux: `am/is/are`, verb: `always losing`, comp: `keys!` },
+            perm: { verbBase: `always keep`, verbS: `always keeps`, comp: `keys in a bag` },
+            arTemp: `تضييع المفاتيح باستمرار بشكل مفرط ومزعج`,
+            arPerm: `الاحتفاظ بالمفاتيح في الحقيبة في كل مرة (عادة طبيعية)`
+          }
+        ]
+      },
+      unit4: {
+        verbs: [
+          {
+            key: `think`,
+            arLabel: `think (رأي مقابل تفكير حالي)`,
+            enLabel: `think (opinion vs. considering)`,
+            state: {
+              vBase: `think`, vS: `thinks`, comp: `the plan is great`,
+              arExplain: `بمعنى «يعتقد/يرى» (رأي ثابت): نستخدم المضارع البسيط فقط ولا نستخدم -ing.`,
+              enExplain: `Meaning "have an opinion / believe": Present Simple only.`
+            },
+            action: {
+              vIng: `thinking`, comp: `about changing jobs right now`,
+              arExplain: `بمعنى «يفكر في / يدرس فكرة» الآن: يجوز استخدام المضارع المستمر.`,
+              enExplain: `Meaning "considering / mental activity right now": Present Continuous is possible.`
+            }
+          },
+          {
+            key: `be`,
+            arLabel: `be / be being (طبع دائم مقابل تصرف مؤقت)`,
+            enLabel: `be / be being (character vs. behavior)`,
+            state: {
+              vBase: `am/are`, vS: `is`, comp: `usually very patient`,
+              arExplain: `وصف الطبع العام أو الصفة الدائمة: نستخدم am/is/are فقط.`,
+              enExplain: `General character or permanent state: use simple am/is/are.`
+            },
+            action: {
+              vIng: `being`, comp: `very selfish at the moment`,
+              arExplain: `بمعنى «يتصرف الآن بطريقة معينة» (سلوك إرادي مؤقت): نستخدم being.`,
+              enExplain: `Meaning "behaving in this way right now" (temporary deliberate behavior): use being.`
+            }
+          },
+          {
+            key: `see`,
+            arLabel: `see / hear (حاسة مقابل ترتيب لقاء)`,
+            enLabel: `see / hear (perception vs. meeting)`,
+            state: {
+              vBase: `see`, vS: `sees`, comp: `that man over there`,
+              arExplain: `أفعال الحواس (see, hear, smell, taste) تأتي في المضارع البسيط أو مع can.`,
+              enExplain: `Perception verbs normally take Present Simple (or 'can see').`
+            },
+            action: {
+              vIng: `seeing`, comp: `a dentist tomorrow morning`,
+              arExplain: `ملاحظة متقدمة: تأتي seeing فقط إذا كان معناها «يقابل / لديه موعد»، وليس الرؤية بالعين!`,
+              enExplain: `Only possible when 'see' means 'meet / have an appointment', never for eyesight!`
+            }
+          }
+        ]
+      }
+    };
+
+    const EXERCISES = {
+      unit1: [
+        {
+          id: `u1_e1`,
+          type: `gap`,
+          promptAr: `أكمل الجملة بالفعل بين القوسين في زمن المضارع المستمر:`,
+          promptEn: `Complete the sentence using the Present Continuous:`,
+          sentence: `Please don't make so much noise. I _____ (try) to work.`,
+          accepted: [`am trying`, `'m trying`],
+          model: `am trying / 'm trying`,
+          expAr: `الحدث يقع الآن وقت الكلام (أحاول العمل حالياً)، ومع الضمير I نستخدم am + trying.`,
+          expEn: `The action is happening now at the moment of speaking: with 'I', use am/'m + trying.`
+        },
+        {
+          id: `u1_e2`,
+          type: `gap`,
+          promptAr: `أكمل الجملة بالفعل المناسب في المضارع المستمر المنفي:`,
+          promptEn: `Complete with the negative Present Continuous:`,
+          sentence: `Let's go out now. It _____ (not / rain) any more.`,
+          accepted: [`isn't raining`, `is not raining`, `'s not raining`],
+          model: `isn't raining / is not raining`,
+          expAr: `مع It نستخدم is not (isn't) + raining للدلالة على توقف المطر الآن.`,
+          expEn: `With 'It', form the negative with is not / isn't + verb-ing.`
+        },
+        {
+          id: `u1_e3`,
+          type: `gap`,
+          promptAr: `كوّن سؤالاً في المضارع المستمر:`,
+          promptEn: `Form a Present Continuous question:`,
+          sentence: `Hello, Jane. _____ you _____ (enjoy) the party?`,
+          accepted: [`are / enjoying`, `are enjoying`],
+          singlePromptNote: `اكتب الكلمتين مفصولتين بمسافة (مثال: Are enjoying)`,
+          singlePromptNoteEn: `Type the two words separated by a space (e.g. Are enjoying)`,
+          acceptedRaw: [`are enjoying`],
+          model: `Are ... enjoying`,
+          expAr: `في السؤال نقدم الفعل المساعد Are قبل الفاعل you، ثم نضع الفعل بصيغة -ing.`,
+          expEn: `In questions, place 'Are' before the subject 'you', followed by 'enjoying'.`
+        },
+        {
+          id: `u1_e4`,
+          type: `gap`,
+          promptAr: `أكمل الجملة عن حدث تغيّر حول الوقت الحاضر (انتبه للإملاء):`,
+          promptEn: `Complete the sentence about a change happening around now (watch spelling):`,
+          sentence: `The population of the world _____ (increase) very fast.`,
+          accepted: [`is increasing`, `'s increasing`],
+          model: `is increasing`,
+          expAr: `نستخدم المضارع المستمر للأحداث المتغيرة مثل increase، ومع increase نحذف حرف e الصامت قبل إضافة -ing.`,
+          expEn: `Use Present Continuous for changing situations (increase -> increasing, drop final silent -e).`
+        },
+        {
+          id: `u1_e5`,
+          type: `gap`,
+          promptAr: `أكمل الجملة (انتبه لمضاعفة الحرف الأخير عند إضافة -ing):`,
+          promptEn: `Complete the sentence (watch consonant doubling):`,
+          sentence: `At first I didn't like my job, but I _____ (begin) to enjoy it now.`,
+          accepted: [`am beginning`, `'m beginning`],
+          model: `am beginning / 'm beginning`,
+          expAr: `كلمة begin تنتهي بمقطع مشدد مكون من حرف ساكن مسبوق بمتحرك، لذا نضاعف حرف n لتصبح beginning.`,
+          expEn: `'begin' ends in a stressed consonant-vowel-consonant syllable, so double the 'n': beginning.`
+        },
+        {
+          id: `u1_e6`,
+          type: `error`,
+          promptAr: `هل الفعل التالي صحيح أم خاطئ؟ اختر التصحيح الصحيح:`,
+          promptEn: `Is the underlined part right or wrong? Choose the right option:`,
+          sentence: `'Where is Mark?' 'He has a shower.'`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `right` },
+            { ar: `خطأ — الصواب: He's having a shower.`, en: `Wrong — Correct: He's having a shower.`, val: `fix1` },
+            { ar: `خطأ — الصواب: He having a shower.`, en: `Wrong — Correct: He having a shower.`, val: `fix2` }
+          ],
+          correctOpt: `fix1`,
+          expAr: `السؤال يسأل عن مكان مارك الآن، لذا فهو يستحم في هذه اللحظة؛ يجب استخدام المضارع المستمر He's having (مع وجود is المساعدة).`,
+          expEn: `We are asking where Mark is right now, so the action is in progress: "He's having a shower."`
+        },
+        {
+          id: `u1_e7`,
+          type: `gap`,
+          promptAr: `أكمل الجملة لحدث في منتصفه (وليس بالضرورة في ثانية الكلام):`,
+          promptEn: `Complete for an action in progress around now:`,
+          sentence: `Kate wants to work in Italy, so she _____ (learn) Italian.`,
+          accepted: [`is learning`, `'s learning`],
+          model: `is learning / 's learning`,
+          expAr: `كيت بدأت تعلم الإيطالية ولم تنته بعد، فهي في خضم التعلم هذه الفترة.`,
+          expEn: `Kate has started learning Italian and hasn't finished yet (she's in the middle of it).`
+        },
+        {
+          id: `u1_e8`,
+          type: `build`,
+          promptAr: `رتّب الكلمات واكتب سؤالاً صحيحاً في المضارع المستمر:`,
+          promptEn: `Build a correct Present Continuous question from the prompts:`,
+          sentence: `(your English / get / better?)`,
+          accepted: [`is your english getting better`, `is your english getting better?`],
+          model: `Is your English getting better?`,
+          expAr: `your English مفرد يعامل معاملة it، لذا يبدأ السؤال بـ Is، ونضاعف t في getting.`,
+          expEn: `'your English' is singular, so start with 'Is', and double the 't' in 'getting'.`
+        }
+      ],
+      unit2: [
+        {
+          id: `u2_e1`,
+          type: `gap`,
+          promptAr: `أكمل الجملة في المضارع البسيط (حقيقة عامة):`,
+          promptEn: `Complete using the Present Simple (general fact):`,
+          sentence: `The earth _____ (go) round the sun.`,
+          accepted: [`goes`],
+          model: `goes`,
+          expAr: `الأرض تدور حول الشمس (حقيقة علمية ثابتة)، ومع المفرد الغائب go نضيف -es فتصبح goes.`,
+          expEn: `Scientific fact: use Present Simple. With he/she/it, 'go' becomes 'goes'.`
+        },
+        {
+          id: `u2_e2`,
+          type: `gap`,
+          promptAr: `أكمل الجملة المنفية في المضارع البسيط:`,
+          promptEn: `Complete with the negative Present Simple:`,
+          sentence: `Rice _____ (not / grow) in cold climates.`,
+          accepted: [`doesn't grow`, `does not grow`],
+          model: `doesn't grow / does not grow`,
+          expAr: `الأرز (غير معدود/مفرد) ينفى بـ doesn't ثم الفعل في المصدر المجرد grow بدون s.`,
+          expEn: `'Rice' is singular/uncountable: use doesn't + base verb 'grow' (never 'doesn't grows').`
+        },
+        {
+          id: `u2_e3`,
+          type: `gap`,
+          promptAr: `أكمل السؤال في المضارع البسيط:`,
+          promptEn: `Complete the Present Simple question:`,
+          sentence: `What _____ this word _____ (mean)?`,
+          accepted: [`does mean`],
+          singlePromptNote: `اكتب الفعل المساعد ثم الفعل الأساسي مفصولين بمسافة (مثال: does mean)`,
+          singlePromptNoteEn: `Type auxiliary + main verb separated by a space (e.g. does mean)`,
+          model: `does ... mean`,
+          expAr: `في السؤال عن المفرد (this word) نستخدم does ثم الفاعل ثم المصدر mean. (خطأ شائع: What means this word?)`,
+          expEn: `With singular 'this word', use 'does' + subject + base verb 'mean'.`
+        },
+        {
+          id: `u2_e4`,
+          type: `gap`,
+          promptAr: `أكمل الجملة عند استخدام do كفعل مساعد وفعل أساسي معاً:`,
+          promptEn: `Complete where 'do' is both auxiliary and main verb:`,
+          sentence: `He's always so lazy. He _____ (not / do) anything to help.`,
+          accepted: [`doesn't do`, `does not do`],
+          model: `doesn't do / does not do`,
+          expAr: `الفعل المساعد للنفي هو doesn't، والفعل الأساسي هو do بمعنى «يفعل».`,
+          expEn: `The negative auxiliary is 'doesn't', followed by the main verb 'do'.`
+        },
+        {
+          id: `u2_e5`,
+          type: `gap`,
+          promptAr: `أكمل فعل الوعد (Speech Act):`,
+          promptEn: `Complete the speech-act verb:`,
+          sentence: `I _____ (promise) I won't be late.`,
+          accepted: [`promise`],
+          model: `promise`,
+          expAr: `أفعال مثل promise, suggest, apologise, insist تُستخدم في المضارع البسيط وليس المستمر عند إعلان الفعل بالقول.`,
+          expEn: `When we do something by saying it (I promise, I apologise, I suggest), we use Present Simple, not -ing.`
+        },
+        {
+          id: `u2_e6`,
+          type: `error`,
+          promptAr: `اختر الإجابة الصحيحة بخصوص الجملة التالية:`,
+          promptEn: `Choose the right assessment for this sentence:`,
+          sentence: `Nurses are looking after patients in hospitals.`,
+          options: [
+            { ar: `صحيح تماماً`, en: `Correct as written`, val: `ok` },
+            { ar: `خطأ — الصواب: Nurses look after patients in hospitals.`, en: `Wrong — Correct: Nurses look after patients in hospitals.`, val: `fix` }
+          ],
+          correctOpt: `fix`,
+          expAr: `هذا وصف لوظيفة الممرضات وحقيقة عامة متكررة، لذا يجب استخدام المضارع البسيط look after وليس المستمر.`,
+          expEn: `This describes what nurses do in general (their job/permanent fact), so use Present Simple: 'look after'.`
+        },
+        {
+          id: `u2_e7`,
+          type: `gap`,
+          promptAr: `حوّل الفعل التالي مع الفاعل المفرد (انتبه لحرف y):`,
+          promptEn: `Conjugate for singular subject (watch the -y ending):`,
+          sentence: `My sister _____ (teach) English, and her friend _____ (study) medicine.`,
+          accepted: [`teaches studies`],
+          singlePromptNote: `اكتب الفعلين مفصولين بمسافة (مثال: teaches studies)`,
+          singlePromptNoteEn: `Type both verbs separated by a space (e.g. teaches studies)`,
+          model: `teaches / studies`,
+          expAr: `teach تنتهي بـ ch فتأخذ -es (teaches)، وstudy تنتهي بساكن + y فتقلب y إلى ies (studies).`,
+          expEn: `'teach' ends in -ch -> teaches; 'study' ends in consonant + y -> studies.`
+        },
+        {
+          id: `u2_e8`,
+          type: `build`,
+          promptAr: `كوّن سؤالاً صحيحاً في المضارع البسيط:`,
+          promptEn: `Write a Present Simple question from the prompts:`,
+          sentence: `(how often / you / go / to the dentist?)`,
+          accepted: [`how often do you go to the dentist`, `how often do you go to the dentist?`],
+          model: `How often do you go to the dentist?`,
+          expAr: `نضع أداة الاستفهام How often ثم الفعل المساعد do ثم الفاعل you ثم المصدر go.`,
+          expEn: `Word order: Question phrase (How often) + do + subject (you) + base verb (go) + complement.`
+        }
+      ],
+      unit3: [
+        {
+          id: `u3_e1`,
+          type: `error`,
+          promptAr: `افحص الفعل في السياق واختر الصواب:`,
+          promptEn: `Check the verb in context and choose the right correction:`,
+          sentence: `The water boils. Can you turn it off?`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `ok` },
+            { ar: `خطأ — الصواب: The water is boiling.`, en: `Wrong — Correct: The water is boiling.`, val: `fix` }
+          ],
+          correctOpt: `fix`,
+          expAr: `عبارة Can you turn it off? تدل على أن الماء يغلي الآن في هذه اللحظة (حدث غير مكتمل)، فالصواب is boiling.`,
+          expEn: `'Can you turn it off?' shows it is happening right now, so use Present Continuous: 'is boiling'.`
+        },
+        {
+          id: `u3_e2`,
+          type: `error`,
+          promptAr: `افحص الفعل في السياق (حقيقة عامة):`,
+          promptEn: `Check the verb in context (general truth):`,
+          sentence: `Water boils at 100 degrees Celsius.`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `ok` },
+            { ar: `خطأ — الصواب: Water is boiling.`, en: `Wrong — Correct: Water is boiling.`, val: `fix` }
+          ],
+          correctOpt: `ok`,
+          expAr: `صحيح! لأن غليان الماء عند 100 درجة حقيقة علمية دائمة في كل وقت.`,
+          expEn: `Right! Water boiling at 100°C is a permanent scientific fact, so Present Simple is required.`
+        },
+        {
+          id: `u3_e3`,
+          type: `gap`,
+          promptAr: `اختر الزمن المناسب (وضع مؤقت أم دائم؟):`,
+          promptEn: `Choose the right tense (temporary or permanent?):`,
+          sentence: `I _____ (live) with some friends until I find a place of my own.`,
+          accepted: [`am living`, `'m living`],
+          model: `am living / 'm living`,
+          expAr: `كلمة until I find a place of my own تدل على أنه سكن مؤقت، لذا نستخدم المضارع المستمر.`,
+          expEn: `'until I find a place of my own' marks this as a temporary situation -> Present Continuous (am living).`
+        },
+        {
+          id: `u3_e4`,
+          type: `gap`,
+          promptAr: `اختر الزمن المناسب (وضع دائم أم مؤقت؟):`,
+          promptEn: `Choose the right tense (permanent or temporary?):`,
+          sentence: `My parents _____ (live) in London. They have lived there all their lives.`,
+          accepted: [`live`],
+          model: `live`,
+          expAr: `عاشوا هناك طوال حياتهم (وضع دائم)، لذا نستخدم المضارع البسيط live.`,
+          expEn: `'all their lives' signals a permanent situation -> Present Simple (live).`
+        },
+        {
+          id: `u3_e5`,
+          type: `gap`,
+          promptAr: `أكمل الجملة مع always للتعبير عن تكرار مزعج/أكثر من اللازم:`,
+          promptEn: `Complete with 'always' to mean 'too often' (annoyance):`,
+          sentence: `I've lost my phone again. I _____ (always / lose) things.`,
+          accepted: [`am always losing`, `'m always losing`],
+          model: `am always losing / 'm always losing`,
+          expAr: `للتعبير عن فعل يحدث أكثر من المعتاد (مشكلة متكررة)، نستخدم am/is/are + always + verb-ing.`,
+          expEn: `To say you do something too often (more than normal), use 'am/is/are always + -ing'.`
+        },
+        {
+          id: `u3_e6`,
+          type: `error`,
+          promptAr: `صحّح الخطأ إن وجد (I always go مقابل I'm always going):`,
+          promptEn: `Check whether 'always' is used correctly here:`,
+          sentence: `I'm always going to work by car.`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `ok` },
+            { ar: `خطأ — الصواب: I always go to work by car.`, en: `Wrong — Correct: I always go to work by car.`, val: `fix` }
+          ],
+          correctOpt: `fix`,
+          expAr: `الذهاب بالسيارة هنا عادة منتظمة (كل مرة) وليس شكوى من الإفراط، لذا الصواب I always go.`,
+          expEn: `This means 'I do it every time' (a normal habit), not 'too often', so use Present Simple: 'I always go'.`
+        },
+        {
+          id: `u3_e7`,
+          type: `gap`,
+          promptAr: `أكمل الحوار بالزمن الصحيح:`,
+          promptEn: `Complete the dialogue with the correct tense:`,
+          sentence: `Listen to those people. What language _____ they _____ (speak)?`,
+          accepted: [`are speaking`],
+          singlePromptNote: `اكتب الكلمتين مفصولتين بمسافة (مثال: are speaking)`,
+          singlePromptNoteEn: `Type the two words separated by a space (e.g. are speaking)`,
+          model: `are ... speaking`,
+          expAr: `كلمة Listen! تشير إلى أنهم يتحدثون الآن في هذه اللحظة -> المضارع المستمر.`,
+          expEn: `'Listen!' tells us they are speaking right now -> Present Continuous (are ... speaking).`
+        },
+        {
+          id: `u3_e8`,
+          type: `gap`,
+          promptAr: `أكمل الجملة التالية بالزمن الصحيح:`,
+          promptEn: `Complete with the right tense:`,
+          sentence: `Joe isn't lazy. He _____ (work) hard most of the time.`,
+          accepted: [`works`],
+          model: `works`,
+          expAr: `عبارة most of the time تشير إلى عادة عامة دائمة -> المضارع البسيط works.`,
+          expEn: `'most of the time' indicates a general habit/characteristic -> Present Simple (works).`
+        }
+      ],
+      unit4: [
+        {
+          id: `u4_e1`,
+          type: `error`,
+          promptAr: `هل الفعل صحيح أم خطأ (أفعال الحالة):`,
+          promptEn: `Right or wrong? (State verbs):`,
+          sentence: `I'm hungry. I'm wanting something to eat.`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `ok` },
+            { ar: `خطأ — الصواب: I want something to eat.`, en: `Wrong — Correct: I want something to eat.`, val: `fix` }
+          ],
+          correctOpt: `fix`,
+          expAr: `الفعل want من أفعال الحالة التي لا تُستخدم في المضارع المستمر أبداً؛ الصواب I want.`,
+          expEn: `'want' is a state verb and is not used in continuous forms -> 'I want'.`
+        },
+        {
+          id: `u4_e2`,
+          type: `gap`,
+          promptAr: `أكمل الجملة بالفعل think (رأي أم تفكير؟):`,
+          promptEn: `Complete with 'think' (opinion or considering?):`,
+          sentence: `I _____ (think) Mary is Canadian, but I'm not sure.`,
+          accepted: [`think`],
+          model: `think`,
+          expAr: `هنا think تعني «أعتقد / أظن» (رأي)، لذا نستخدم المضارع البسيط think فقط.`,
+          expEn: `Here 'think' means 'believe / have an opinion', so continuous is not allowed -> 'think'.`
+        },
+        {
+          id: `u4_e3`,
+          type: `gap`,
+          promptAr: `أكمل الجملة بالفعل think (عملية تفكير جارية):`,
+          promptEn: `Complete with 'think' (mental process / considering):`,
+          sentence: `Nicky _____ (think) of giving up her job.`,
+          accepted: [`is thinking`, `'s thinking`],
+          model: `is thinking / 's thinking`,
+          expAr: `هنا think of تعني «تفكر جدياً في / تدرس قرار» الآن، فيجوز المضارع المستمر is thinking.`,
+          expEn: `Here 'thinking of' means 'considering', so Present Continuous ('is thinking') is natural.`
+        },
+        {
+          id: `u4_e4`,
+          type: `error`,
+          promptAr: `افحص جملة فعل السمع/الرؤية:`,
+          promptEn: `Check the perception verb sentence:`,
+          sentence: `Are you seeing that man over there?`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `ok` },
+            { ar: `خطأ — الصواب: Do you see that man over there?`, en: `Wrong — Correct: Do you see that man over there?`, val: `fix` }
+          ],
+          correctOpt: `fix`,
+          expAr: `مع حاسة البصر see نستخدم المضارع البسيط (Do you see) أو can you see، ولا نستخدم المستمر.`,
+          expEn: `With perception verbs (see, hear, smell, taste), use Present Simple ('Do you see') or 'Can you see'.`
+        },
+        {
+          id: `u4_e5`,
+          type: `gap`,
+          promptAr: `أكمل بـ is أو is being حسب السياق:`,
+          promptEn: `Complete with 'is' or 'is being':`,
+          sentence: `I can't understand why he _____ (be) so selfish today. He isn't usually like that.`,
+          accepted: [`is being`, `'s being`],
+          model: `is being / 's being`,
+          expAr: `لأنه لا يتصرف هكذا عادةً، فالمقصود «يتصرف بأنانية الآن فقط» (سلوك مؤقت)، فنستخدم is being.`,
+          expEn: `'He isn't usually like that' means he is behaving selfishly right now -> 'is being'.`
+        },
+        {
+          id: `u4_e6`,
+          type: `error`,
+          promptAr: `هل يصح استخدام being مع المشاعر مثل tired؟`,
+          promptEn: `Can we use 'being' with feelings like 'tired'?`,
+          sentence: `Sarah is being very tired today.`,
+          options: [
+            { ar: `صحيح كما هو`, en: `Right as written`, val: `ok` },
+            { ar: `خطأ — الصواب: Sarah is very tired today.`, en: `Wrong — Correct: Sarah is very tired today.`, val: `fix` }
+          ],
+          correctOpt: `fix`,
+          expAr: `التعب حالة وليست سلوكاً يتعمده الشخص! لا نستخدم is being مع الصفات غير الإرادية مثل tired أو hot أو hungry.`,
+          expEn: `Being tired is not deliberate behavior! Never say 'is being tired' or 'is being hot'; use 'is'.`
+        },
+        {
+          id: `u4_e7`,
+          type: `gap`,
+          promptAr: `أكمل الجملة بفعل feel للمعتاد (عادة الصباح):`,
+          promptEn: `Complete with 'feel' for a regular habit:`,
+          sentence: `I usually _____ (feel) tired in the morning.`,
+          accepted: [`feel`],
+          model: `feel`,
+          expAr: `رغم أن feel و look يقبلان الوجهين للحديث عن «الآن»، إلا أنهما مع العادة (usually) يأتيان في البسيط فقط: feel.`,
+          expEn: `You can use simple or continuous for how you feel NOW, but for habits ('usually'), use Present Simple: 'feel'.`
+        },
+        {
+          id: `u4_e8`,
+          type: `gap`,
+          promptAr: `أكمل الجملة باستخدام فعل الحالة المناسب:`,
+          promptEn: `Complete using the state verb:`,
+          sentence: `Anna _____ (not / seem) very happy at the moment.`,
+          accepted: [`doesn't seem`, `does not seem`],
+          model: `doesn't seem / does not seem`,
+          expAr: `الفعل seem من أفعال الحالة ولا يأخذ -ing حتى مع وجود at the moment! ننفيه بـ doesn't seem.`,
+          expEn: `'seem' is a state verb and never takes -ing even with 'at the moment' -> 'doesn't seem'.`
+        }
+      ]
+    };
+
+    const QUIZZES = {
+      unit1: [
+        {
+          id: `u1_q1`,
+          qEn: `Maria is in Britain for three months. She _____ English at a language school.`,
+          qAr: `ماريا في بريطانيا لمدة 3 أشهر. هي _____ الإنجليزية في معهد لغات.`,
+          opts: [`learns`, `is learning`, `learning`, `does learn`],
+          ans: 1,
+          expAr: `فترة مؤقتة جارية في الوقت الحاضر (لمدة 3 أشهر لم تنته بعد) -> is learning.`,
+          expEn: `Temporary period around now (for three months) -> Present Continuous: 'is learning'.`
+        },
+        {
+          id: `u1_q2`,
+          qEn: `What's all that noise? What _____ on?`,
+          qAr: `ما كل هذه الضوضاء؟ ماذا _____؟`,
+          opts: [`goes`, `is going`, `are going`, `does go`],
+          ans: 1,
+          expAr: `الضوضاء تحدث الآن وقت الكلام، وWhat تعامل معاملة المفرد -> is going.`,
+          expEn: `Happening right now; 'What' takes singular auxiliary 'is' -> 'is going'.`
+        },
+        {
+          id: `u1_q3`,
+          qEn: `Which spelling of the -ing form is CORRECT?`,
+          qAr: `أي تهجئة لصيغة -ing هي الصحيحة؟`,
+          opts: [`runing / lieing`, `running / lying`, `running / lieing`, `runing / lying`],
+          ans: 1,
+          expAr: `run تضاعف الحرف الأخير (running)، وlie تقلب ie إلى y (lying).`,
+          expEn: `'run' doubles the 'n' -> running; 'lie' changes -ie to -y -> lying.`
+        },
+        {
+          id: `u1_q4`,
+          qEn: `The cost of living _____ every year. Things are more expensive.`,
+          qAr: `تكلفة المعيشة _____ كل عام. الأشياء أصبحت أغلى.`,
+          opts: [`rises`, `is rising`, `rising`, `are rising`],
+          ans: 1,
+          expAr: `للتعبير عن تغيّر مستمر ومتزايد حول الحاضر مع أفعال مثل rise/increase نستخدم المضارع المستمر: is rising.`,
+          expEn: `Use Present Continuous for changes happening around now (rise, increase, get, change): 'is rising'.`
+        },
+        {
+          id: `u1_q5`,
+          qEn: `You _____ hard today. — Yes, I have a lot to do.`,
+          qAr: `أنت _____ بجد اليوم. — نعم، لدي الكثير لأفعله.`,
+          opts: [`work`, `works`, `'re working`, `working`],
+          ans: 2,
+          expAr: `كلمة today تدل على فترة حول الحاضر (أنت منهمك في العمل اليوم)، لذا نستخدم 're working.`,
+          expEn: `'today' is a period around now -> Present Continuous: "You're working hard today."`
+        }
+      ],
+      unit2: [
+        {
+          id: `u2_q1`,
+          qEn: `Excuse me, _____ you _____ Spanish?`,
+          qAr: `عذراً، هل _____ الإسبانية؟`,
+          opts: [`are / speaking`, `do / speak`, `does / speak`, `do / speaks`],
+          ans: 1,
+          expAr: `السؤال عن مهارة أو حقيقة عامة دائمة (التحدث بلغة) يستخدم المضارع البسيط: Do you speak.`,
+          expEn: `Asking about a general ability/fact uses Present Simple: 'Do you speak'.`
+        },
+        {
+          id: `u2_q2`,
+          qEn: `'What _____?' 'He's an architect.'`,
+          qAr: `«ماذا _____؟» «إنه مهندس معماري.»`,
+          opts: [`is he doing`, `does he do`, `does he does`, `he does`],
+          ans: 1,
+          expAr: `للسؤال عن المهنة المعتادة نستخدم What does he do? (does كفعل مساعد وdo كفعل أساسي).`,
+          expEn: `To ask about someone's job/occupation, use 'What does he do?'.`
+        },
+        {
+          id: `u2_q3`,
+          qEn: `I _____ I won't tell anybody what you said.`,
+          qAr: `أنا _____ بأني لن أخبر أحداً بما قلته.`,
+          opts: [`am promising`, `promise`, `promises`, `promising`],
+          ans: 1,
+          expAr: `فعل الوعد promise من الأفعال الإنشائية (Speech Acts) التي لا تأخذ -ing.`,
+          expEn: `Speech-act verbs like 'promise', 'apologise', 'suggest' always use Present Simple.`
+        },
+        {
+          id: `u2_q4`,
+          qEn: `The museum _____ at 9 o'clock every morning.`,
+          qAr: `المتحف _____ في الساعة 9 كل صباح.`,
+          opts: [`is opening`, `open`, `opens`, `does open`],
+          ans: 2,
+          expAr: `مواعيد وجداول ثابتة متكررة (every morning) + فاعل مفرد (The museum) -> opens.`,
+          expEn: `Regular timetable/schedule with singular subject -> Present Simple with -s: 'opens'.`
+        },
+        {
+          id: `u2_q5`,
+          qEn: `Julie _____ tea very often.`,
+          qAr: `جولي _____ الشاي كثيراً.`,
+          opts: [`don't drink`, `doesn't drinks`, `doesn't drink`, `isn't drinking`],
+          ans: 2,
+          expAr: `نفي المفرد الغائب في المضارع البسيط: doesn't + الفعل في المصدر المجرد (drink) بدون s.`,
+          expEn: `Negative for he/she/it: doesn't + base verb 'drink' (no -s on the main verb).`
+        }
+      ],
+      unit3: [
+        {
+          id: `u3_q1`,
+          qEn: `Hurry up! Everybody _____ for you.`,
+          qAr: `أسرع! الجميع _____ بانتظارك.`,
+          opts: [`waits`, `is waiting`, `are waiting`, `wait`],
+          ans: 1,
+          expAr: `Hurry up! تدل على حدث يجري الآن، وكلمة Everybody مفرد نحوياً -> is waiting.`,
+          expEn: `Happening right now ('Hurry up!'), and 'Everybody' takes singular verb 'is waiting'.`
+        },
+        {
+          id: `u3_q2`,
+          qEn: `It _____ very much in summer.`,
+          qAr: `لا _____ كثيراً في فصل الصيف.`,
+          opts: [`isn't raining`, `doesn't rain`, `don't rain`, `not rains`],
+          ans: 1,
+          expAr: `حقيقة مناخية عامة في الصيف (وليس الآن فقط) -> المضارع البسيط: doesn't rain.`,
+          expEn: `General weather fact in summer -> Present Simple: "It doesn't rain."`
+        },
+        {
+          id: `u3_q3`,
+          qEn: `Tim is never satisfied. He _____!`,
+          qAr: `تيم غير راضٍ أبداً. إنه _____!`,
+          opts: [`always complains`, `'s always complaining`, `always complain`, `is complain`],
+          ans: 1,
+          expAr: `شكوى من تكرار التصرف بشكل مبالغ فيه ومزعج: he's always complaining.`,
+          expEn: `Expressing annoyance at something done too often -> "He's always complaining."`
+        },
+        {
+          id: `u3_q4`,
+          qEn: `Every day the population of the world _____ by about 200,000 people.`,
+          qAr: `كل يوم _____ عدد سكان العالم بنحو 200,000 شخص.`,
+          opts: [`is increasing`, `increases`, `increase`, `increasing`],
+          ans: 1,
+          expAr: `انتبه! مع Every day + رقم محدد متكرر (كل يوم يزيد بمقدار كذا) نستخدم المضارع البسيط increases.`,
+          expEn: `With 'Every day' + repeated daily fact/rate, Murphy uses Present Simple: 'increases'.`
+        },
+        {
+          id: `u3_q5`,
+          qEn: `How is your new job? _____ you _____ it?`,
+          qAr: `كيف هي وظيفتك الجديدة؟ هل _____ بها؟`,
+          opts: [`Do / enjoy`, `Are / enjoying`, `Does / enjoy`, `Is / enjoying`],
+          ans: 1,
+          expAr: `الوظيفة جديدة (وضع حالي في بدايته) -> هل تستمتع بها هذه الأيام؟ Are you enjoying it?`,
+          expEn: `Asking about a new temporary/current experience -> "Are you enjoying it?"`
+        }
+      ],
+      unit4: [
+        {
+          id: `u4_q1`,
+          qEn: `Do you _____ what I _____?`,
+          qAr: `هل _____ ما _____؟`,
+          opts: [`understanding / meaning`, `understand / mean`, `understand / am meaning`, `are understanding / mean`],
+          ans: 1,
+          expAr: `كلا الفعلين understand و mean من أفعال الحالة (لا تقبل -ing أبداً).`,
+          expEn: `Both 'understand' and 'mean' are state verbs (never used in continuous forms).`
+        },
+        {
+          id: `u4_q2`,
+          qEn: `What _____ of my new plan?`,
+          qAr: `ما رأيك في خطتي الجديدة؟`,
+          opts: [`are you thinking`, `do you think`, `you think`, `does you think`],
+          ans: 1,
+          expAr: `عندما نسأل عن الرأي (What is your opinion?) نستخدم المضارع البسيط فقط: do you think.`,
+          expEn: `Asking for an opinion uses Present Simple: "What do you think of...?"`
+        },
+        {
+          id: `u4_q3`,
+          qEn: `This room _____ strange. Let's open a window.`,
+          qAr: `هذه الغرفة _____ غريبة. لنفتح نافذة.`,
+          opts: [`is smelling`, `smells`, `smell`, `are smelling`],
+          ans: 1,
+          expAr: `فعل الحاسة smell هنا يدل على حالة الغرفة (لا يقبل -ing) -> smells.`,
+          expEn: `Perception verbs like 'smell' take Present Simple -> 'smells'.`
+        },
+        {
+          id: `u4_q4`,
+          qEn: `Which sentence means BOTH forms are acceptable right now?`,
+          qAr: `أي جملة يصح فيها البسيط والمستمر معاً للحديث عن الآن؟`,
+          opts: [
+            `I know / I'm knowing the answer.`,
+            `You look well today. / You're looking well today.`,
+            `It is hot today. / It is being hot today.`,
+            `I want water. / I'm wanting water.`
+          ],
+          ans: 1,
+          expAr: `مع look و feel (للوضع الآن) يصح البسيط والمستمر: You look well = You're looking well.`,
+          expEn: `With 'look' and 'feel', you can use either Present Simple or Continuous for right now.`
+        },
+        {
+          id: `u4_q5`,
+          qEn: `'The path is icy. Don't slip.' 'Don't worry. I _____ very careful.'`,
+          qAr: `«الطريق جليدي، لا تنزلق.» «لا تقلق، أنا _____ جداً الآن.»`,
+          opts: [`am being`, `be`, `is being`, `being`],
+          ans: 0,
+          expAr: `سلوك حذر مقصود في هذه اللحظة فقط -> I am being very careful.`,
+          expEn: `Temporary deliberate behavior right now -> "I am being very careful."`
+        }
+      ]
+    };
+
+    const FINAL_EXAM = [
+      { id: `ex1`, unit: `unit1`, qEn: `Don't put the dictionary away. I _____ it.`, qAr: `لا تضع القاموس بعيداً. أنا _____ الآن.`, opts: [`use`, `am using`, `using`, `does use`], ans: 1, expAr: `حدث جارٍ الآن (لا تبعده لأني أستعمله) -> am using.`, expEn: `Action happening right now -> Present Continuous: 'am using'.` },
+      { id: `ex2`, unit: `unit1`, qEn: `Who is that man? Why _____ at us?`, qAr: `من ذلك الرجل؟ لماذا _____ إلينا؟`, opts: [`he looks`, `does he look`, `is he looking`, `he is looking`], ans: 2, expAr: `سؤال عن فعل يحدث الآن: Why + is + he + looking.`, expEn: `Question about an action happening right now: 'is he looking'.` },
+      { id: `ex3`, unit: `unit1`, qEn: `Some friends of mine _____ their own house this year.`, qAr: `بعض أصدقائي _____ منزلهم الخاص هذا العام.`, opts: [`build`, `builds`, `are building`, `is building`], ans: 2, expAr: `مشروع بدأ ولم ينتهِ حول الوقت الحاضر، والفاعل جمع (Some friends) -> are building.`, expEn: `Ongoing project around now with plural subject -> 'are building'.` },
+      { id: `ex4`, unit: `unit1`, qEn: `Look at the river. It _____ very fast today — much faster than usual.`, qAr: `انظر إلى النهر. إنه _____ بسرعة كبيرة اليوم.`, opts: [`flows`, `is flowing`, `flow`, `flowing`], ans: 1, expAr: `حدث مؤقت يختلف عن المعتاد اليوم (today) -> is flowing.`, expEn: `Temporary situation happening today -> 'is flowing'.` },
+      { id: `ex5`, unit: `unit2`, qEn: `Vegetarians _____ meat.`, qAr: `النباتيون _____ اللحم.`, opts: [`aren't eating`, `don't eat`, `doesn't eat`, `not eat`], ans: 1, expAr: `حقيقة عامة عن مجموعة جمع (Vegetarians) -> don't eat.`, expEn: `General fact with plural subject -> "don't eat".` },
+      { id: `ex6`, unit: `unit2`, qEn: `I _____ for what I said about you. It wasn't true.`, qAr: `أنا _____ عما قلته عنك. لم يكن صحيحاً.`, opts: [`am apologising`, `apologise`, `apologises`, `apologising`], ans: 1, expAr: `فعل اعتذار إنشائي (apologise) يأتي في المضارع البسيط دائماً.`, expEn: `Speech-act verb ('apologise') takes Present Simple.` },
+      { id: `ex7`, unit: `unit2`, qEn: `Where _____ your grandparents _____?`, qAr: `أين _____ أجدادك؟`, opts: [`do / live`, `does / live`, `are / live`, `do / lives`], ans: 0, expAr: `أجدادك (grandparents) جمع ومكان إقامة دائم -> Where do ... live?`, expEn: `Plural subject + permanent residence -> 'do / live'.` },
+      { id: `ex8`, unit: `unit2`, qEn: `What time _____ the banks _____ here?`, qAr: `في أي وقت _____ البنوك هنا؟`, opts: [`do / closes`, `does / close`, `do / close`, `are / closing`], ans: 2, expAr: `مواعيد ثابتة + فاعل جمع (the banks) -> do ... close.`, expEn: `Regular timetable with plural subject -> 'do / close'.` },
+      { id: `ex9`, unit: `unit3`, qEn: `Rachel is in New York right now. She _____ at the Park Hotel.`, qAr: `راشيل في نيويورك الآن. هي _____ في فندق بارك.`, opts: [`stays`, `is staying`, `stay`, `are staying`], ans: 1, expAr: `إقامة مؤقتة في فندق الآن -> is staying.`, expEn: `Temporary stay right now -> 'is staying'.` },
+      { id: `ex10`, unit: `unit3`, qEn: `She always _____ at the Park Hotel when she is in New York.`, qAr: `هي دائماً _____ في فندق بارك عندما تكون في نيويورك.`, opts: [`is staying`, `stays`, `stay`, `staying`], ans: 1, expAr: `عادة متكررة في كل مرة تزور فيها نيويورك -> stays.`, expEn: `Regular repeated habit -> 'stays'.` },
+      { id: `ex11`, unit: `unit3`, qEn: `You can't rely on Paul. He _____ late!`, qAr: `لا يمكنك الاعتماد على بول. إنه _____ متأخراً!`, opts: [`always comes`, `'s always coming`, `always coming`, `come always`], ans: 1, expAr: `تذمّر من عادة متكررة أكثر من اللازم -> 's always coming.`, expEn: `Doing something too often (complaint) -> "'s always coming".` },
+      { id: `ex12`, unit: `unit3`, qEn: `I must go now. It _____ late.`, qAr: `يجب أن أذهب الآن. الوقت _____ متأخراً.`, opts: [`gets`, `is getting`, `get`, `getting`], ans: 1, expAr: `تغيّر تدريجي يحدث الآن (يتأخر الوقت) -> is getting.`, expEn: `Ongoing change right now -> 'is getting'.` },
+      { id: `ex13`, unit: `unit4`, qEn: `This bag is very heavy. Who _____ it _____ to?`, qAr: `هذه الحقيبة ثقيلة جداً. لمن _____؟`, opts: [`is / belonging`, `does / belong`, `do / belong`, `is / belong`], ans: 1, expAr: `belong (ينتمي/يخص) فعل حالة لا يقبل -ing، وWho تسأل عن مفرد غير الفاعل هنا: does ... belong.`, expEn: `'belong' is a state verb; with singular 'it', use 'does / belong'.` },
+      { id: `ex14`, unit: `unit4`, qEn: `Quiet! I _____ to hear what they are saying.`, qAr: `هدوء! أنا _____ لأسمع ما يقولونه.`, opts: [`try / can`, `am trying / —`, `am trying`, `trying`], ans: 2, expAr: `المحاولة الفعلية الجارية الآن (try) تقبل المضارع المستمر -> am trying.`, expEn: `'try' is an action verb happening right now -> 'am trying'.` },
+      { id: `ex15`, unit: `unit4`, qEn: `I _____ about moving to another city soon.`, qAr: `أنا _____ في الانتقال إلى مدينة أخرى قريباً.`, opts: [`think`, `am thinking`, `thinks`, `thinking`], ans: 1, expAr: `think about بمعنى «يدرس قراراً / يفكر في» يصح في المضارع المستمر -> am thinking.`, expEn: `'think about' = considering a decision -> 'am thinking'.` },
+      { id: `ex16`, unit: `unit4`, qEn: `Why _____ you _____ so rude to him? You're normally so polite!`, qAr: `لماذا _____ وقحاً معه هكذا؟ أنت عادةً مؤدب جداً!`, opts: [`do / be`, `are / being`, `are / be`, `is / being`], ans: 1, expAr: `سلوك مؤقت غير معتاد ويمكن التحكم فيه -> are you being.`, expEn: `Temporary deliberate behavior right now -> 'are / being'.` }
+    ];
+
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .replace(/[\u2018\u2019]/g, `'`)
+        .trim()
+        .toLowerCase()
+        .replace(/[?.!]+$/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function expandContractions(norm) {
+      const variants = new Set([norm]);
+      const pairs = [
+        [`i'm`, `i am`], [`you're`, `you are`], [`he's`, `he is`], [`she's`, `she is`], [`it's`, `it is`],
+        [`we're`, `we are`], [`they're`, `they are`], [`isn't`, `is not`], [`aren't`, `are not`],
+        [`doesn't`, `does not`], [`don't`, `do not`], [`'m`, `am`], [`'s`, `is`], [`'re`, `are`]
+      ];
+      pairs.forEach(([shortF, longF]) => {
+        if (norm.includes(shortF)) variants.add(norm.replace(shortF, longF));
+        if (norm.includes(longF)) variants.add(norm.replace(longF, shortF));
+      });
+      return Array.from(variants);
+    }
+
+    function computeProgress() {
+      let total = 0;
+      let done = 0;
+      let correct = 0;
+
+      Object.keys(EXERCISES).forEach((u) => {
+        EXERCISES[u].forEach((ex) => {
+          total += 1;
+          const res = appState.exResults[ex.id];
+          if (res && res.checked) {
+            done += 1;
+            if (res.correct) correct += 1;
+          }
+        });
+      });
+
+      Object.keys(QUIZZES).forEach((u) => {
+        QUIZZES[u].forEach((q) => {
+          total += 1;
+          if (appState.quizSubmitted[u] && appState.quizAnswers[q.id] !== undefined) {
+            done += 1;
+            if (appState.quizAnswers[q.id] === q.ans) correct += 1;
+          }
+        });
+      });
+
+      FINAL_EXAM.forEach((q) => {
+        total += 1;
+        if (appState.examSubmitted && appState.examAnswers[q.id] !== undefined) {
+          done += 1;
+          if (appState.examAnswers[q.id] === q.ans) correct += 1;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const accuracy = done > 0 ? Math.round((correct / done) * 100) : 0;
+      return { total, done, correct, pct, accuracy };
+    }
+
+    function getUnitDoneCount(unitId) {
+      if (!EXERCISES[unitId]) return null;
+      const exList = EXERCISES[unitId];
+      const qList = QUIZZES[unitId];
+      let d = 0;
+      exList.forEach((e) => { if (appState.exResults[e.id] && appState.exResults[e.id].checked) d += 1; });
+      if (appState.quizSubmitted[unitId]) {
+        qList.forEach((q) => { if (appState.quizAnswers[q.id] !== undefined) d += 1; });
+      }
+      return { done: d, total: exList.length + qList.length };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient save errors in preview
+      }
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById(`sidebar`);
+      const bd = document.getElementById(`drawer-backdrop`);
+      if (!sb || !bd) return;
+      sb.classList.toggle(`open`);
+      bd.classList.toggle(`open`);
+    }
+
+    function closeSidebar() {
+      const sb = document.getElementById(`sidebar`);
+      const bd = document.getElementById(`drawer-backdrop`);
+      if (sb) sb.classList.remove(`open`);
+      if (bd) bd.classList.remove(`open`);
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      document.documentElement.lang = (lang === `en` ? `en` : `ar`);
+      document.documentElement.dir = (lang === `en` ? `ltr` : `rtl`);
+      [`ar`, `en`, `bi`].forEach((code) => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (btn) btn.classList.toggle(`active`, code === lang);
+      });
+      renderAll();
+      persistState();
+    }
+
+    function selectView(viewId) {
+      appState.activeView = viewId;
+      closeSidebar();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      persistState();
+    }
+
+    function jumpToSection(secId) {
+      closeSidebar();
+      const el = document.getElementById(secId);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function setDecision(q, val) {
+      if (q === 1) appState.decisionQ1 = val;
+      if (q === 2) appState.decisionQ2 = val;
+      renderMain();
+      persistState();
+    }
+
+    function setTimelineStep(unitId, val) {
+      appState.timelineStep[unitId] = val;
+      renderMain();
+      persistState();
+    }
+
+    function updateSim(unitId, field, value) {
+      if (!appState.simState[unitId]) return;
+      appState.simState[unitId][field] = value;
+      renderMain();
+      persistState();
+    }
+
+    function updateExInput(exId, val) {
+      appState.exInputs[exId] = val;
+    }
+
+    function checkExercise(unitId, exId) {
+      const list = EXERCISES[unitId] || [];
+      const ex = list.find((item) => item.id === exId);
+      if (!ex) return;
+
+      if (ex.type === `gap` || ex.type === `build`) {
+        const inputEl = document.getElementById(`input-${exId}`);
+        const raw = inputEl ? inputEl.value : (appState.exInputs[exId] || ``);
+        appState.exInputs[exId] = raw;
+        const userVars = expandContractions(normalizeAnswer(raw));
+        const acceptedAll = [];
+        ex.accepted.forEach((acc) => {
+          expandContractions(normalizeAnswer(acc)).forEach((v) => acceptedAll.push(v));
+        });
+        const isOk = raw.trim().length > 0 && userVars.some((uv) => acceptedAll.includes(uv));
+        appState.exResults[exId] = { checked: true, correct: isOk };
+      } else if (ex.type === `error`) {
+        const chosen = appState.exInputs[exId];
+        if (!chosen) return;
+        appState.exResults[exId] = { checked: true, correct: chosen === ex.correctOpt };
+      }
+      renderSidebar();
+      renderMain();
+      persistState();
+    }
+
+    function selectErrorOption(unitId, exId, val) {
+      appState.exInputs[exId] = val;
+      checkExercise(unitId, exId);
+    }
+
+    function checkAllUnitExercises(unitId) {
+      const list = EXERCISES[unitId] || [];
+      list.forEach((ex) => {
+        if (ex.type === `gap` || ex.type === `build`) {
+          const inputEl = document.getElementById(`input-${ex.id}`);
+          const raw = inputEl ? inputEl.value : (appState.exInputs[ex.id] || ``);
+          appState.exInputs[ex.id] = raw;
+          const userVars = expandContractions(normalizeAnswer(raw));
+          const acceptedAll = [];
+          ex.accepted.forEach((acc) => expandContractions(normalizeAnswer(acc)).forEach((v) => acceptedAll.push(v)));
+          const isOk = raw.trim().length > 0 && userVars.some((uv) => acceptedAll.includes(uv));
+          appState.exResults[ex.id] = { checked: true, correct: isOk };
+        } else if (ex.type === `error` && appState.exInputs[ex.id]) {
+          appState.exResults[ex.id] = { checked: true, correct: appState.exInputs[ex.id] === ex.correctOpt };
+        }
+      });
+      renderSidebar();
+      renderMain();
+      persistState();
+    }
+
+    function selectQuizOption(qId, idx) {
+      appState.quizAnswers[qId] = idx;
+      renderMain();
+      persistState();
+    }
+
+    function submitUnitQuiz(unitId) {
+      appState.quizSubmitted[unitId] = true;
+      renderSidebar();
+      renderMain();
+      persistState();
+    }
+
+    function retryUnitQuiz(unitId) {
+      appState.quizSubmitted[unitId] = false;
+      (QUIZZES[unitId] || []).forEach((q) => {
+        delete appState.quizAnswers[q.id];
+      });
+      renderSidebar();
+      renderMain();
+      persistState();
+    }
+
+    function selectExamOption(qId, idx) {
+      appState.examAnswers[qId] = idx;
+      renderMain();
+      persistState();
+    }
+
+    function submitFinalExam() {
+      appState.examSubmitted = true;
+      renderSidebar();
+      renderMain();
+      persistState();
+    }
+
+    function retryFinalExam() {
+      appState.examSubmitted = false;
+      appState.examAnswers = {};
+      renderSidebar();
+      renderMain();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = tInline(`اضغط مجدداً للتأكيد`, `Click again to confirm`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState.exInputs = {};
+      appState.exResults = {};
+      appState.quizAnswers = {};
+      appState.quizSubmitted = {};
+      appState.examAnswers = {};
+      appState.examSubmitted = false;
+      renderAll();
+      persistState();
+    }
+
+    function exportProgressReport() {
+      const prog = computeProgress();
+      const lines = [
+        `English Grammar Interactive Tutor (Units 1-4) - Progress Report`,
+        `Completed Checkpoints: ${prog.done} / ${prog.total} (${prog.pct}%)`,
+        `Correct Answers: ${prog.correct} / ${prog.done} (${prog.accuracy}% accuracy)`,
+        ``
+      ];
+      [`unit1`, `unit2`, `unit3`, `unit4`].forEach((u) => {
+        const qList = QUIZZES[u];
+        const qScore = qList.filter((q) => appState.quizAnswers[q.id] === q.ans).length;
+        lines.push(`${u.toUpperCase()} Quiz: ${appState.quizSubmitted[u] ? `${qScore}/${qList.length}` : `Not submitted`}`);
+      });
+      const exScore = FINAL_EXAM.filter((q) => appState.examAnswers[q.id] === q.ans).length;
+      lines.push(`Comprehensive Exam: ${appState.examSubmitted ? `${exScore}/${FINAL_EXAM.length}` : `Not submitted`}`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `english-grammar-units-1-4-report.txt`
+        });
+      }
+    }
+
+    function renderTokenRow(tokens, translationAr, translationEn) {
+      const mapCls = { subj: `tok-subj`, aux: `tok-aux`, verb: `tok-verb`, comp: `tok-comp` };
+      const mapTag = {
+        subj: tInline(`فاعل`, `Subj`),
+        aux: tInline(`مساعد`, `Aux`),
+        verb: tInline(`رئيسي`, `Verb`),
+        comp: tInline(`مكمّل`, `Comp`)
+      };
+      const htmlTokens = tokens.map((item) => `
+        <span class="tok ${mapCls[item.role]}">
+          <span>${item.text}</span>
+          <span class="tok-tag">${mapTag[item.role]}</span>
+        </span>
+      `).join(``);
+
+      return `
+        <div class="sentence-breakdown">
+          <div class="tok-row">${htmlTokens}</div>
+          <p class="example-trans">${t(translationAr, translationEn)}</p>
+        </div>
+      `;
+    }
+
+    function renderLegend() {
+      return `
+        <div class="tok-legend">
+          <strong>${tInline(`دليل ألوان الجملة:`, `Syntax Color Key:`)}</strong>
+          <span class="tok tok-subj" style="padding: 0.15rem 0.45rem; font-size:0.8rem;">${tInline(`الفاعل Subject`, `Subject`)}</span>
+          <span class="tok tok-aux" style="padding: 0.15rem 0.45rem; font-size:0.8rem;">${tInline(`الفعل المساعد Auxiliary`, `Auxiliary`)}</span>
+          <span class="tok tok-verb" style="padding: 0.15rem 0.45rem; font-size:0.8rem;">${tInline(`الفعل الرئيسي Main Verb`, `Main Verb`)}</span>
+          <span class="tok tok-comp" style="padding: 0.15rem 0.45rem; font-size:0.8rem;">${tInline(`المكمّل / الدلالة الزمنية`, `Complement / Time`)}</span>
+        </div>
+      `;
+    }
+
+    function renderSidebar() {
+      const sb = document.getElementById(`sidebar`);
+      if (!sb) return;
+      const prog = computeProgress();
+
+      const navHtml = UNITS_META.map((u) => {
+        const isActive = appState.activeView === u.id;
+        const unitStat = getUnitDoneCount(u.id);
+        let badge = ``;
+        if (unitStat) {
+          badge = `<span class="nav-badge-done">${unitStat.done}/${unitStat.total}</span>`;
+        } else if (u.id === `exam` && appState.examSubmitted) {
+          const sc = FINAL_EXAM.filter((q) => appState.examAnswers[q.id] === q.ans).length;
+          badge = `<span class="nav-badge-done">${sc}/${FINAL_EXAM.length}</span>`;
+        }
+
+        let subnav = ``;
+        if (isActive && UNIT_SECTIONS[u.id]) {
+          subnav = `<ul class="subnav-links">` + UNIT_SECTIONS[u.id].map((sec) => `
+            <li>
+              <button type="button" class="subnav-link-btn" onclick="jumpToSection('${sec.id}')">
+                ${tInline(sec.ar, sec.en)}
+              </button>
+            </li>
+          `).join(``) + `</ul>`;
+        }
+
+        return `
+          <li>
+            <button type="button" class="nav-item-btn ${isActive ? `active` : ``}" onclick="selectView('${u.id}')">
+              <span class="nav-item-main">
+                <span class="index-num">${u.num}</span>
+                <span class="nav-item-text">
+                  <span class="nav-item-title">${tInline(u.arTitle, u.enTitle)}</span>
+                  <span class="nav-item-sub">${tInline(u.arSub, u.enSub)}</span>
+                </span>
+              </span>
+              ${badge}
+            </button>
+            ${subnav}
+          </li>
+        `;
+      }).join(``);
+
+      sb.innerHTML = `
+        <div class="progress-card">
+          <div class="progress-head">
+            <span class="nav-section-label" style="margin:0;">${tInline(`تقدم الطالب`, `STUDENT PROGRESS`)}</span>
+            <span class="progress-pct">${prog.pct}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${prog.pct}%;"></div>
+          </div>
+          <p class="progress-meta">
+            ${tInline(`أنجزت ${prog.done} من ${prog.total} نقطة تدريب (دقة ${prog.accuracy}%)`,
+              `${prog.done} of ${prog.total} checkpoints (${prog.accuracy}% accuracy)`)}
+          </p>
+        </div>
+
+        <div>
+          <p class="nav-section-label">${tInline(`فهرس المنهج`, `CURRICULUM INDEX`)}</p>
+          <ul class="nav-list">${navHtml}</ul>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportProgressReport()">
+            <i data-lucide="download" width="16" height="16"></i>
+            <span>${tInline(`تصدير تقرير الإنجاز`, `Export Report`)}</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            <span>${tInline(`إعادة ضبط التقدم`, `Reset Progress`)}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderOverview() {
+      const prog = computeProgress();
+      let verdictHtml = ``;
+      if (appState.decisionQ1 === `no`) {
+        verdictHtml = `
+          <div class="callout-positive">
+            <strong>${tInline(`النتيجة: المضارع البسيط (Present Simple · Unit 2)`, `Result: Present Simple (Unit 2)`)}</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              ${t(`بما أن الحدث يصف عادة متكررة أو حقيقة دائمة عامة (وليس مؤقتاً الآن)، استخدم ${enSpan('I do / He does')}.`,
+                `Because this describes a general truth, habit, or permanent situation, use Present Simple (I do / He does).`)}
+            </p>
+          </div>
+        `;
+      } else if (appState.decisionQ2 === `yes`) {
+        verdictHtml = `
+          <div class="callout-warn">
+            <strong>${tInline(`انتبه! النتيجة: المضارع البسيط (أفعال الحالة · Unit 4)`, `Watch out! Result: Present Simple (State Verb · Unit 4)`)}</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              ${t(`رغم أن الموقف حالي الآن، إلا أن أفعال الحالة مثل ${enSpan('know, want, like, understand, belong')} لا تقبل صيغة -ing أبداً!`,
+                `Even though it applies right now, state verbs (know, want, like, understand, belong) are NOT used in continuous forms!`)}
+            </p>
+          </div>
+        `;
+      } else {
+        verdictHtml = `
+          <div class="callout-positive">
+            <strong>${tInline(`النتيجة: المضارع المستمر (Present Continuous · Unit 1)`, `Result: Present Continuous (Unit 1)`)}</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              ${t(`بما أن الحدث جارٍ الآن أو في فترة مؤقتة حول الحاضر والفعل حركي (غير حالتي)، استخدم ${enSpan('am / is / are + verb-ing')}.`,
+                `Because it is happening now or around now and is an action verb, use Present Continuous (am/is/are + -ing).`)}
+            </p>
+          </div>
+        `;
+      }
+
+      const unitCards = [`unit1`, `unit2`, `unit3`, `unit4`].map((uid, idx) => {
+        const meta = UNITS_META.find((m) => m.id === uid);
+        const stat = getUnitDoneCount(uid);
+        const qScore = QUIZZES[uid].filter((q) => appState.quizAnswers[q.id] === q.ans).length;
+        return `
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="index-num">0${idx + 1}</span>
+              <span class="tag-chip">${stat.done}/${stat.total}</span>
+            </div>
+            <div>
+              <h3 style="margin:0; font-family:var(--font-headline);">${tInline(meta.arTitle, meta.enTitle)}</h3>
+              <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant); font-size:0.9rem;">
+                ${tInline(meta.arSub, meta.enSub)}
+              </p>
+            </div>
+            <div style="font-size:0.85rem; color:var(--secondary); font-weight:600;">
+              ${appState.quizSubmitted[uid]
+                ? tInline(`نتيجة الاختبار: ${qScore}/${QUIZZES[uid].length}`, `Quiz score: ${qScore}/${QUIZZES[uid].length}`)
+                : tInline(`الاختبار غير مكتمل بعد`, `Unit quiz pending`)}
+            </div>
+            <button type="button" class="btn btn-primary" onclick="selectView('${uid}')">
+              <span>${tInline(`ادخل إلى الوحدة`, `Open Unit`)}</span>
+              <i data-lucide="${appState.lang === `en` ? `arrow-right` : `arrow-left`}" width="16" height="16"></i>
+            </button>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <header class="hero-header">
+          <div class="dossier-bar">
+            <span class="dossier-pill">${tInline(`منصة تفاعلية`, `GRAMMAR DOSSIER`)}</span>
+            <span class="dossier-meta">${tInline(`الوحدات 1 إلى 4 · English Grammar`, `UNITS 1–4 · PRESENT TENSES`)}</span>
+          </div>
+          <h1 class="hero-title">${t(`أتقن أزمنة المضارع في الإنجليزية: البسيط والمستمر`, `Master English Present Tenses: Continuous & Simple`)}</h1>
+          <p class="standfirst">
+            ${t(`مدرس إلكتروني متكامل يغطي الوحدات 1–4 مع مخططات زمنية، محاكي ضمائر، وتصحيح آلي فوري.`,
+              `An interactive tutor covering Units 1–4 with timelines, pronoun simulators, and instant auto-grading.`)}
+          </p>
+        </header>
+
+        <section class="section-block">
+          <div class="section-heading-row">
+            <span class="index-num">01</span>
+            <h2 class="section-heading">${t(`أداة القرار السريع: أي زمن تختار؟`, `Quick Decision Guide: Which Tense Do You Need?`)}</h2>
+          </div>
+          <div class="figure-card">
+            <div class="two-col">
+              <div>
+                <span class="control-label">${tInline(`1. هل الحدث جارٍ الآن أو في فترة مؤقتة حول الحاضر؟`, `1. Is it happening right now or temporarily around now?`)}</span>
+                <div class="pill-row">
+                  <button type="button" class="chip-btn ${appState.decisionQ1 === `yes` ? `active` : ``}" onclick="setDecision(1, 'yes')">
+                    ${tInline(`نعم (الآن / مؤقت)`, `Yes (now / temporary)`)}
+                  </button>
+                  <button type="button" class="chip-btn ${appState.decisionQ1 === `no` ? `active` : ``}" onclick="setDecision(1, 'no')">
+                    ${tInline(`لا (عادة / حقيقة دائمة)`, `No (habit / permanent fact)`)}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <span class="control-label">${tInline(`2. هل الفعل من أفعال الحالة (know, want, like, seem)؟`, `2. Is it a state verb (know, want, like, seem)?`)}</span>
+                <div class="pill-row">
+                  <button type="button" class="chip-btn ${appState.decisionQ2 === `no` ? `active` : ``}" onclick="setDecision(2, 'no')">
+                    ${tInline(`لا (فعل حركي/نشاط)`, `No (action verb)`)}
+                  </button>
+                  <button type="button" class="chip-btn ${appState.decisionQ2 === `yes` ? `active` : ``}" onclick="setDecision(2, 'yes')">
+                    ${tInline(`نعم (فعل حالة/إدراك)`, `Yes (state / perception)`)}
+                  </button>
+                </div>
+              </div>
+            </div>
+            ${verdictHtml}
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading-row">
+            <span class="index-num">02</span>
+            <h2 class="section-heading">${t(`المقارنة الشاملة بين الزمنين`, `Master Side-by-Side Comparison`)}</h2>
+          </div>
+          <div class="figure-card table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>${tInline(`وجه المقارنة`, `Aspect`)}</th>
+                  <th>${tInline(`المضارع المستمر (Unit 1)`, `Present Continuous (Unit 1)`)}</th>
+                  <th>${tInline(`المضارع البسيط (Unit 2)`, `Present Simple (Unit 2)`)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>${tInline(`التكوين`, `Form`)}</strong></td>
+                  <td>${enSpan(`am / is / are + verb-ing`)}</td>
+                  <td>${enSpan(`base verb (+ -s/-es with he/she/it)`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>${tInline(`النفي والسؤال`, `Negative & Question`)}</strong></td>
+                  <td>${enSpan(`isn't / aren't + -ing · Is he ...ing?`)}</td>
+                  <td>${enSpan(`don't / doesn't + base · Does he ...?`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>${tInline(`المعنى الأساسي`, `Core Meaning`)}</strong></td>
+                  <td>${t(`أحداث غير مكتملة تقع الآن أو حول الآن، مواقف مؤقتة، وتغيّرات.`, `Unfinished actions now/around now, temporary states, changes.`)}</td>
+                  <td>${t(`حقائق عامة، عادات متكررة، مواقف دائمة، وأفعال الوعود.`, `General truths, repeated habits, permanent states, speech acts.`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>${tInline(`الكلمات الدالة`, `Signal Words`)}</strong></td>
+                  <td>${enSpan(`now, at the moment, today, this week, listen!`)}</td>
+                  <td>${enSpan(`always, usually, often, every day, in summer`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>${tInline(`حالة خاصة (Always)`, `Special Case: Always`)}</strong></td>
+                  <td>${enSpan(`He's always losing keys`)} — ${tInline(`كثير جداً / مزعج`, `too often`)}</td>
+                  <td>${enSpan(`I always go by car`)} — ${tInline(`في كل مرة`, `every time`)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading-row">
+            <span class="index-num">03</span>
+            <h2 class="section-heading">${t(`وحدات المنهج الأربع`, `The Four Study Units`)}</h2>
+          </div>
+          <div class="card-grid">${unitCards}</div>
+        </section>
+      `;
+    }
+
+    function renderUnit1() {
+      const tStep = appState.timelineStep.unit1 || 0;
+      const tScenarios = [
+        {
+          ar: `الحدث يقع الآن في لحظة الكلام`,
+          en: `Happening right at the moment of speaking`,
+          ex: `Sarah is driving to work now.`,
+          badge: `NOW`,
+          arcX1: 240, arcX2: 360, label: `driving (now)`
+        },
+        {
+          ar: `حدث في منتصفه (بدأ قبل الآن ولم ينتهِ بعد)`,
+          en: `In the middle of doing it (started, not finished)`,
+          ex: `Steve is reading a good book at the moment.`,
+          badge: `AROUND NOW`,
+          arcX1: 150, arcX2: 450, label: `reading a book (this week)`
+        },
+        {
+          ar: `تغيّر تدريجي يحدث حول الحاضر`,
+          en: `A change happening around now`,
+          ex: `The population of the world is increasing very fast.`,
+          badge: `CHANGING`,
+          arcX1: 130, arcX2: 490, label: `increasing / getting better`
+        }
+      ];
+      const activeT = tScenarios[tStep] || tScenarios[0];
+
+      const sim = appState.simState.unit1;
+      const sc = SIM_DATA.unit1.scenarios[sim.scenario] || SIM_DATA.unit1.scenarios[0];
+      const auxMap = { I: `am`, You: `are`, He: `is`, She: `is`, It: `is`, We: `are`, They: `are` };
+      const negMap = { I: `am not ('m not)`, You: `are not (aren't)`, He: `is not (isn't)`, She: `is not (isn't)`, It: `is not (isn't)`, We: `are not (aren't)`, They: `are not (aren't)` };
+      const aux = auxMap[sim.pronoun];
+      let simTokens = [];
+      let simExplainAr = ``;
+      let simExplainEn = ``;
+
+      if (sim.polarity === `aff`) {
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `aux`, text: aux },
+          { role: `verb`, text: sc.ing },
+          { role: `comp`, text: sc.comp }
+        ];
+        simExplainAr = `في الإثبات مع ${enSpan(sim.pronoun)} نستخدم الفعل المساعد ${enSpan(aux)} متبوعاً بالفعل مضافاً إليه ${enSpan('-ing')} (${enSpan(sc.ing)}).`;
+        simExplainEn = `Affirmative: with '${sim.pronoun}', use auxiliary '${aux}' + verb-ing (${sc.ing}).`;
+      } else if (sim.polarity === `neg`) {
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `aux`, text: negMap[sim.pronoun] },
+          { role: `verb`, text: sc.ing },
+          { role: `comp`, text: sc.comp }
+        ];
+        simExplainAr = `في النفي نضيف ${enSpan('not')} بعد الفعل المساعد ${enSpan(aux)} مباشرة دون تغيير صيغة ${enSpan('-ing')}.`;
+        simExplainEn = `Negative: add 'not' right after '${aux}'. The -ing form stays unchanged.`;
+      } else {
+        const capAux = aux.charAt(0).toUpperCase() + aux.slice(1);
+        const subjLower = sim.pronoun === `I` ? `I` : sim.pronoun.toLowerCase();
+        simTokens = [
+          { role: `aux`, text: capAux },
+          { role: `subj`, text: subjLower },
+          { role: `verb`, text: sc.ing },
+          { role: `comp`, text: `${sc.comp}?` }
+        ];
+        simExplainAr = `في السؤال نقدم الفعل المساعد ${enSpan(capAux)} على الفاعل ${enSpan(subjLower)}، ويبقى الفعل الرئيسي بصيغة ${enSpan('-ing')}.`;
+        simExplainEn = `Question: invert auxiliary '${capAux}' before subject '${subjLower}', keeping '${sc.ing}'.`;
+      }
+
+      return `
+        <header class="hero-header">
+          <div class="dossier-bar">
+            <span class="dossier-pill">UNIT 01</span>
+            <span class="dossier-meta">PRESENT CONTINUOUS · I AM DOING</span>
+          </div>
+          <h1 class="hero-title">${t(`الوحدة 1: المضارع المستمر`, `Unit 1: Present Continuous (I am doing)`)}</h1>
+          <p class="standfirst">${t(`للأحداث الجارية وقت الكلام، والمشاريع التي نحن في منتصفها، والتغيرات المستمرة.`, `For actions happening now, unfinished actions in progress, and changes around now.`)}</p>
+        </header>
+
+        <section class="section-block" id="sec-concept">
+          <div class="section-heading-row">
+            <span class="index-num">01</span>
+            <h2 class="section-heading">${t(`المفهوم والموقف التوضيحي (1A & 1B)`, `Concept & Example Situation (1A & 1B)`)}</h2>
+          </div>
+          <div class="two-col">
+            <div class="figure-card">
+              <span class="tag-chip">${tInline(`موقف الكتاب 1A`, `Textbook Situation 1A`)}</span>
+              <p class="en-line">Sarah is in her car. She is on her way to work. She <strong>is driving</strong> to work.</p>
+              <p style="margin:0;">
+                ${t(`سارة في سيارتها الآن في طريقها للعمل. إنها <strong>تقود</strong> الآن في لحظة الكلام، والحدث لم ينتهِ بعد.`,
+                  `This means: she is driving <strong>now</strong>, at the time of speaking. The action is not finished.`)}
+              </p>
+            </div>
+            <div class="figure-card">
+              <span class="tag-chip">${tInline(`في منتصف الحدث 1B`, `In the Middle of Doing It 1B`)}</span>
+              <p class="en-line">Steve says on the phone: "I<strong>'m reading</strong> a really good book at the moment."</p>
+              <p style="margin:0;">
+                ${t(`ستيف لا يقرأ الكتاب في ثانية المكالمة تحديداً، لكنه بدأه ولم يُنهه بعد — هو في منتصف قراءته هذه الأيام.`,
+                  `Steve is not reading at the exact second of speaking; he started it and hasn't finished yet.`)}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-form">
+          <div class="section-heading-row">
+            <span class="index-num">02</span>
+            <h2 class="section-heading">${t(`التكوين والقواعد الإملائية لـ -ing`, `Formation & -ing Spelling Rules`)}</h2>
+          </div>
+          <div class="figure-card table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>${tInline(`الفاعل`, `Subject`)}</th>
+                  <th>${tInline(`المثبت (+)`, `Affirmative (+)`)}</th>
+                  <th>${tInline(`المنفي (-)`, `Negative (-)`)}</th>
+                  <th>${tInline(`السؤال (?)`, `Question (?)`)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${enSpan(`I`)}</td>
+                  <td>${enSpan(`I am ('m) working`)}</td>
+                  <td>${enSpan(`I'm not working`)}</td>
+                  <td>${enSpan(`Am I working?`)}</td>
+                </tr>
+                <tr>
+                  <td>${enSpan(`he / she / it`)}</td>
+                  <td>${enSpan(`he is ('s) working`)}</td>
+                  <td>${enSpan(`he isn't / he's not working`)}</td>
+                  <td>${enSpan(`Is he working?`)}</td>
+                </tr>
+                <tr>
+                  <td>${enSpan(`we / you / they`)}</td>
+                  <td>${enSpan(`they are ('re) working`)}</td>
+                  <td>${enSpan(`they aren't / they're not working`)}</td>
+                  <td>${enSpan(`Are they working?`)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aside-box">
+            <strong>${tInline(`قواعد إضافة -ing (مهم جداً للكتابة الصحيحة):`, `Spelling Rules for -ing:`)}</strong>
+            <div class="card-grid">
+              <div><strong>1. ${tInline(`حذف e الصامتة:`, `Drop silent -e:`)}</strong><br>${enSpan(`drive -> driving, make -> making, write -> writing`)}</div>
+              <div><strong>2. ${tInline(`تحويل ie إلى y:`, `Change -ie to -y:`)}</strong><br>${enSpan(`lie -> lying, die -> dying, tie -> tying`)}</div>
+              <div><strong>3. ${tInline(`مضاعفة الساكن الأخير (CVC):`, `Double final consonant:`)}</strong><br>${enSpan(`sit -> sitting, run -> running, get -> getting, begin -> beginning`)}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-uses">
+          <div class="section-heading-row">
+            <span class="index-num">03</span>
+            <h2 class="section-heading">${t(`الاستخدامات، الكلمات الدالة، والأخطاء الشائعة`, `Uses, Signal Words & Common Mistakes`)}</h2>
+          </div>
+          <div class="two-col">
+            <div class="figure-card">
+              <strong>${tInline(`الاستخدامات الرئيسة (1C & 1D)`, `Main Uses (1C & 1D)`)}</strong>
+              <ul style="margin:0; padding-inline-start:1.25rem;">
+                <li>${t(`الآن وقت الكلام: ${enSpan("Please don't make so much noise. I'm trying to work.")}`, `At the time of speaking: "I'm trying to work."`)}</li>
+                <li>${t(`فترات حول الحاضر (${enSpan('today / this week / this year')}): ${enSpan("You're working hard today.")}`, `Periods around now (today, this week, this year): "You're working hard today."`)}</li>
+                <li>${t(`أفعال التغيّر (${enSpan('get, change, become, increase, rise, fall, grow, improve, begin, start')}): ${enSpan('Is your English getting better?')}`, `Changing situations (get, increase, rise, improve, begin): "Is your English getting better?"`)}</li>
+              </ul>
+            </div>
+            <div class="callout-error">
+              <strong>${tInline(`أخطاء شائعة احذرها:`, `Common Errors to Avoid:`)}</strong>
+              <ul style="margin:var(--space-xs) 0 0 0; padding-inline-start:1.25rem;">
+                <li>${enSpan(`It doesn't rain now.`)} ✕ &rarr; ${enSpan(`It isn't raining now.`)} ✓</li>
+                <li>${enSpan(`Does your English get better?`)} ✕ &rarr; ${enSpan(`Is your English getting better?`)} ✓</li>
+                <li>${enSpan(`The world population increases very fast.`)} ✕ &rarr; ${enSpan(`...is increasing very fast.`)} ✓</li>
+                <li>${enSpan(`She driving to work.`)} ✕ &rarr; ${enSpan(`She is driving to work.`)} ✓</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-timeline">
+          <div class="section-heading-row">
+            <span class="index-num">04</span>
+            <h2 class="section-heading">${t(`المخطط الزمني التفاعلي`, `Interactive Timeline`)}</h2>
+          </div>
+          <div class="timeline-box">
+            <div class="pill-row">
+              ${tScenarios.map((item, idx) => `
+                <button type="button" class="chip-btn ${tStep === idx ? `active` : ``}" onclick="setTimelineStep('unit1', ${idx})">
+                  ${tInline(item.ar, item.en)}
+                </button>
+              `).join(``)}
+            </div>
+            <div class="timeline-svg-wrap">
+              <svg viewBox="0 0 600 155" aria-label="Present Continuous Timeline">
+                <line x1="30" y1="105" x2="570" y2="105" stroke="var(--outline-variant)" stroke-width="2" />
+                <line x1="300" y1="22" x2="300" y2="130" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4" />
+                <text x="60" y="130" fill="var(--on-surface-variant)" font-size="13" font-family="var(--font-mono)" text-anchor="middle">PAST</text>
+                <text x="300" y="146" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="var(--font-mono)" text-anchor="middle">NOW</text>
+                <text x="540" y="130" fill="var(--on-surface-variant)" font-size="13" font-family="var(--font-mono)" text-anchor="middle">FUTURE</text>
+
+                <rect x="${activeT.arcX1}" y="62" width="${activeT.arcX2 - activeT.arcX1}" height="24" rx="6" fill="var(--secondary-soft)" stroke="var(--data-1)" stroke-width="2" />
+                <circle cx="300" cy="74" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="300" y="48" fill="var(--data-1)" font-size="14" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">${activeT.label}</text>
+              </svg>
+            </div>
+            <div class="en-line">${activeT.ex}</div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-sim">
+          <div class="section-heading-row">
+            <span class="index-num">05</span>
+            <h2 class="section-heading">${t(`محاكي الجمل وتفكيك العناصر النحوية`, `Interactive Pronoun Switcher & Analyzer`)}</h2>
+          </div>
+          <div class="figure-card">
+            ${renderLegend()}
+            <div class="sim-controls">
+              <div>
+                <span class="control-label">${tInline(`اختر الضمير (الفاعل):`, `Choose Subject Pronoun:`)}</span>
+                <div class="pill-row">
+                  ${PRONOUNS.map((p) => `<button type="button" class="chip-btn ${sim.pronoun === p ? `active` : ``}" onclick="updateSim('unit1','pronoun','${p}')">${p}</button>`).join(``)}
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <span class="control-label">${tInline(`صيغة الجملة:`, `Sentence Polarity:`)}</span>
+                  <div class="pill-row">
+                    <button type="button" class="chip-btn ${sim.polarity === `aff` ? `active` : ``}" onclick="updateSim('unit1','polarity','aff')">${tInline(`مثبت (+)`, `Affirmative (+)`)}</button>
+                    <button type="button" class="chip-btn ${sim.polarity === `neg` ? `active` : ``}" onclick="updateSim('unit1','polarity','neg')">${tInline(`منفي (-)`, `Negative (-)`)}</button>
+                    <button type="button" class="chip-btn ${sim.polarity === `que` ? `active` : ``}" onclick="updateSim('unit1','polarity','que')">${tInline(`سؤال (?)`, `Question (?)`)}</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="control-label">${tInline(`المثال من الكتاب:`, `Textbook Scenario:`)}</span>
+                  <div class="pill-row">
+                    ${SIM_DATA.unit1.scenarios.map((s, idx) => `<button type="button" class="chip-btn ${sim.scenario === idx ? `active` : ``}" onclick="updateSim('unit1','scenario',${idx})">${tInline(s.arLabel, s.enLabel)}</button>`).join(``)}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sim-stage">
+              ${renderTokenRow(simTokens, sc.arTrans, sc.enNote)}
+              <div class="sim-explain">${t(simExplainAr, simExplainEn)}</div>
+            </div>
+          </div>
+        </section>
+
+        ${renderExercisesSection(`unit1`, `06`)}
+        ${renderQuizSection(`unit1`, `07`)}
+        ${renderUnitFooterNav(null, `unit2`, `الوحدة 2: المضارع البسيط`, `Unit 2: Present Simple`)}
+      `;
+    }
+
+    function renderUnit2() {
+      const tStep = appState.timelineStep.unit2 || 0;
+      const tScenarios = [
+        { ar: `العادة والتكرار المنتظم`, en: `Repeated Habits & Routines`, ex: `I usually get up at 8 o'clock every morning.`, mode: `habit` },
+        { ar: `الحقائق العامة والثابتة`, en: `General & Scientific Truths`, ex: `The earth goes round the sun.`, mode: `fact` },
+        { ar: `الأفعال الإنشائية (I promise / I suggest)`, en: `Speech Acts (I promise / I suggest)`, ex: `I promise I won't be late.`, mode: `speech` }
+      ];
+      const activeT = tScenarios[tStep] || tScenarios[0];
+
+      const sim = appState.simState.unit2;
+      const sc = SIM_DATA.unit2.scenarios[sim.scenario] || SIM_DATA.unit2.scenarios[0];
+      const isThird = [`He`, `She`, `It`].includes(sim.pronoun);
+      const aux = isThird ? `does` : `do`;
+      const negAux = isThird ? `doesn't (does not)` : `don't (do not)`;
+      let simTokens = [];
+      let simExplainAr = ``;
+      let simExplainEn = ``;
+
+      if (sim.polarity === `aff`) {
+        const vText = isThird ? sc.sForm : sc.base;
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `verb`, text: vText },
+          { role: `comp`, text: sc.comp }
+        ];
+        simExplainAr = isThird
+          ? `مع الضمير المفرد الغائب ${enSpan(sim.pronoun)} نضيف -s/-es/-ies للفعل في الإثبات لتصبح ${enSpan(vText)} (ولا نستخدم do/does).`
+          : `مع ${enSpan(sim.pronoun)} يبقى الفعل في صورته الأساسية المجردة ${enSpan(vText)}.`;
+        simExplainEn = isThird
+          ? `With '${sim.pronoun}', add -s/-es/-ies in the affirmative: '${vText}'.`
+          : `With '${sim.pronoun}', use the base verb: '${vText}'.`;
+      } else if (sim.polarity === `neg`) {
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `aux`, text: negAux },
+          { role: `verb`, text: sc.base },
+          { role: `comp`, text: sc.comp }
+        ];
+        simExplainAr = `في النفي نستخدم ${enSpan(negAux)}، لاحظ عودة الفعل الرئيسي إلى المصدر المجرد ${enSpan(sc.base)} بدون -s دائماً!`;
+        simExplainEn = `In negatives, use '${negAux}' + BASE verb '${sc.base}' (no -s even for he/she/it!).`;
+      } else {
+        const capAux = aux.charAt(0).toUpperCase() + aux.slice(1);
+        const subjLower = sim.pronoun === `I` ? `I` : sim.pronoun.toLowerCase();
+        simTokens = [
+          { role: `aux`, text: capAux },
+          { role: `subj`, text: subjLower },
+          { role: `verb`, text: sc.base },
+          { role: `comp`, text: `${sc.comp}?` }
+        ];
+        simExplainAr = `في السؤال نستخدم ${enSpan(capAux)} قبل ${enSpan(subjLower)}، ويعود الفعل الرئيسي إلى المصدر ${enSpan(sc.base)}.`;
+        simExplainEn = `In questions, place '${capAux}' before '${subjLower}' + BASE verb '${sc.base}'.`;
+      }
+
+      let svgMarks = ``;
+      if (activeT.mode === `habit`) {
+        svgMarks = [90, 160, 230, 300, 370, 440, 510].map((cx) =>
+          `<circle cx="${cx}" cy="82" r="7" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.5" />`
+        ).join(``) + `<text x="300" y="52" fill="var(--data-3)" font-size="13" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">every day / always / usually (repeated)</text>`;
+      } else if (activeT.mode === `fact`) {
+        svgMarks = `<line x1="60" y1="82" x2="540" y2="82" stroke="var(--data-1)" stroke-width="5" stroke-linecap="round" />`
+          + `<text x="300" y="52" fill="var(--data-1)" font-size="13" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">always true (past, present, and future)</text>`;
+      } else {
+        svgMarks = `<circle cx="300" cy="82" r="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />`
+          + `<text x="300" y="48" fill="var(--tertiary)" font-size="13" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">I promise / I suggest / I apologise (said right now)</text>`;
+      }
+
+      return `
+        <header class="hero-header">
+          <div class="dossier-bar">
+            <span class="dossier-pill">UNIT 02</span>
+            <span class="dossier-meta">PRESENT SIMPLE · I DO</span>
+          </div>
+          <h1 class="hero-title">${t(`الوحدة 2: المضارع البسيط`, `Unit 2: Present Simple (I do)`)}</h1>
+          <p class="standfirst">${t(`للحقائق العامة، العادات المتكررة، الجداول الزمنية، وأفعال الوعد والاقتراح.`, `For general truths, repeated actions, schedules, and speech-act verbs.`)}</p>
+        </header>
+
+        <section class="section-block" id="sec-concept">
+          <div class="section-heading-row">
+            <span class="index-num">01</span>
+            <h2 class="section-heading">${t(`المفهوم والموقف التوضيحي (2A)`, `Concept & Example Situation (2A)`)}</h2>
+          </div>
+          <div class="figure-card">
+            <span class="tag-chip">${tInline(`موقف الكتاب 2A`, `Textbook Situation 2A`)}</span>
+            <p class="en-line">Alex is a bus driver, but now he is in bed asleep. He is not driving a bus. (He is asleep.)<br><strong>But: He drives a bus.</strong> (He is a bus driver.)</p>
+            <p style="margin:0;">
+              ${t(`أليكس نائم الآن ولا يقود الحافلة في هذه اللحظة، لكننا نقول ${enSpan('He drives a bus')} لأنه سائق حافلة بشكل عام ودائم.`,
+                `Alex is asleep right now, not driving, yet we say "He drives a bus" because that is his permanent job / general fact.`)}
+            </p>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-form">
+          <div class="section-heading-row">
+            <span class="index-num">02</span>
+            <h2 class="section-heading">${t(`التكوين والأفعال المساعدة Do / Does (2C)`, `Formation & Do / Does Auxiliary (2C)`)}</h2>
+          </div>
+          <div class="figure-card table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>${tInline(`الضمائر`, `Pronouns`)}</th>
+                  <th>${tInline(`المثبت (+)`, `Affirmative (+)`)}</th>
+                  <th>${tInline(`المنفي (-)`, `Negative (-)`)}</th>
+                  <th>${tInline(`السؤال (?)`, `Question (?)`)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${enSpan(`I / we / you / they`)}</td>
+                  <td>${enSpan(`work / drive / do`)}</td>
+                  <td>${enSpan(`don't work / don't do`)}</td>
+                  <td>${enSpan(`Do you work? / What do you do?`)}</td>
+                </tr>
+                <tr>
+                  <td>${enSpan(`he / she / it`)}</td>
+                  <td>${enSpan(`works / drives / does`)}</td>
+                  <td>${enSpan(`doesn't work / doesn't do`)}</td>
+                  <td>${enSpan(`Does he work? / What does he do?`)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="aside-box">
+            <strong>${tInline(`قواعد نهاية الفعل مع he / she / it:`, `Third-Person Singular Rules:`)}</strong>
+            <div>${enSpan(`work -> works · teach -> teaches · go -> goes · do -> does · have -> has · study -> studies`)}</div>
+            <div style="color:var(--secondary); font-weight:600;">
+              ${t(`تنبيه: إذا كان ${enSpan('do')} هو الفعل الأساسي أيضاً، نقول: ${enSpan("What do you do? / He doesn't do anything to help.")}`,
+                `Note: When 'do' is also the main verb: "What do you do?" / "He doesn't do anything to help."`)}
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-uses">
+          <div class="section-heading-row">
+            <span class="index-num">03</span>
+            <h2 class="section-heading">${t(`الاستخدامات، التكرار، والأفعال الإنشائية (2B, 2D, 2E)`, `Uses, Frequency & Speech Acts (2B, 2D, 2E)`)}</h2>
+          </div>
+          <div class="two-col">
+            <div class="figure-card">
+              <strong>${tInline(`الاستخدامات الرئيسة`, `Core Uses`)}</strong>
+              <ul style="margin:0; padding-inline-start:1.25rem;">
+                <li><strong>2B ${tInline(`حقائق عامة:`, `General truths:`)}</strong> ${enSpan(`Nurses look after patients. The cafe opens at 7.30.`)}</li>
+                <li><strong>2D ${tInline(`التكرار:`, `How often:`)}</strong> ${enSpan(`I get up at 8 o'clock every morning. How often do you go to the dentist?`)}</li>
+                <li><strong>2E ${tInline(`أفعال القول (Speech Acts):`, `Speech Acts:`)}</strong> ${t(`عند الوعد أو الاعتذار أو الاقتراح نستخدم البسيط لا المستمر: ${enSpan('I promise, I apologise, I advise, I insist, I agree, I refuse, I suggest')}.`, `For promises, apologies, and suggestions, use Present Simple: I promise / I apologise / I suggest.`)}</li>
+              </ul>
+            </div>
+            <div class="callout-error">
+              <strong>${tInline(`أخطاء شائعة احذرها:`, `Common Errors to Avoid:`)}</strong>
+              <ul style="margin:var(--space-xs) 0 0 0; padding-inline-start:1.25rem;">
+                <li>${enSpan(`What means this word?`)} ✕ &rarr; ${enSpan(`What does this word mean?`)} ✓</li>
+                <li>${enSpan(`He doesn't works here.`)} ✕ &rarr; ${enSpan(`He doesn't work here.`)} ✓</li>
+                <li>${enSpan(`I'm promising I won't be late.`)} ✕ &rarr; ${enSpan(`I promise I won't be late.`)} ✓</li>
+                <li>${enSpan(`Where you come from?`)} ✕ &rarr; ${enSpan(`Where do you come from?`)} ✓</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-timeline">
+          <div class="section-heading-row">
+            <span class="index-num">04</span>
+            <h2 class="section-heading">${t(`المخطط الزمني التفاعلي`, `Interactive Timeline`)}</h2>
+          </div>
+          <div class="timeline-box">
+            <div class="pill-row">
+              ${tScenarios.map((item, idx) => `
+                <button type="button" class="chip-btn ${tStep === idx ? `active` : ``}" onclick="setTimelineStep('unit2', ${idx})">
+                  ${tInline(item.ar, item.en)}
+                </button>
+              `).join(``)}
+            </div>
+            <div class="timeline-svg-wrap">
+              <svg viewBox="0 0 600 155" aria-label="Present Simple Timeline">
+                <line x1="30" y1="108" x2="570" y2="108" stroke="var(--outline-variant)" stroke-width="2" />
+                <line x1="300" y1="22" x2="300" y2="130" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4" />
+                <text x="60" y="132" fill="var(--on-surface-variant)" font-size="13" font-family="var(--font-mono)" text-anchor="middle">PAST</text>
+                <text x="300" y="146" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="var(--font-mono)" text-anchor="middle">NOW</text>
+                <text x="540" y="132" fill="var(--on-surface-variant)" font-size="13" font-family="var(--font-mono)" text-anchor="middle">FUTURE</text>
+                ${svgMarks}
+              </svg>
+            </div>
+            <div class="en-line">${activeT.ex}</div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-sim">
+          <div class="section-heading-row">
+            <span class="index-num">05</span>
+            <h2 class="section-heading">${t(`محاكي الجمل وتحوّلات Do / Does`, `Interactive Pronoun Switcher & Do/Does Lab`)}</h2>
+          </div>
+          <div class="figure-card">
+            ${renderLegend()}
+            <div class="sim-controls">
+              <div>
+                <span class="control-label">${tInline(`اختر الضمير:`, `Choose Subject Pronoun:`)}</span>
+                <div class="pill-row">
+                  ${PRONOUNS.map((p) => `<button type="button" class="chip-btn ${sim.pronoun === p ? `active` : ``}" onclick="updateSim('unit2','pronoun','${p}')">${p}</button>`).join(``)}
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <span class="control-label">${tInline(`صيغة الجملة:`, `Sentence Polarity:`)}</span>
+                  <div class="pill-row">
+                    <button type="button" class="chip-btn ${sim.polarity === `aff` ? `active` : ``}" onclick="updateSim('unit2','polarity','aff')">${tInline(`مثبت (+)`, `Affirmative (+)`)}</button>
+                    <button type="button" class="chip-btn ${sim.polarity === `neg` ? `active` : ``}" onclick="updateSim('unit2','polarity','neg')">${tInline(`منفي (-)`, `Negative (-)`)}</button>
+                    <button type="button" class="chip-btn ${sim.polarity === `que` ? `active` : ``}" onclick="updateSim('unit2','polarity','que')">${tInline(`سؤال (?)`, `Question (?)`)}</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="control-label">${tInline(`المثال:`, `Scenario:`)}</span>
+                  <div class="pill-row">
+                    ${SIM_DATA.unit2.scenarios.map((s, idx) => `<button type="button" class="chip-btn ${sim.scenario === idx ? `active` : ``}" onclick="updateSim('unit2','scenario',${idx})">${tInline(s.arLabel, s.enLabel)}</button>`).join(``)}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sim-stage">
+              ${renderTokenRow(simTokens, sc.arTrans, sc.enNote)}
+              <div class="sim-explain">${t(simExplainAr, simExplainEn)}</div>
+            </div>
+          </div>
+        </section>
+
+        ${renderExercisesSection(`unit2`, `06`)}
+        ${renderQuizSection(`unit2`, `07`)}
+        ${renderUnitFooterNav(`unit1`, `unit3`, `الوحدة 3: المستمر والبسيط 1`, `Unit 3: Present Cont. & Simple 1`)}
+      `;
+    }
+
+    function renderUnit3() {
+      const tStep = appState.timelineStep.unit3 || 0;
+      const sim = appState.simState.unit3;
+      const sc = SIM_DATA.unit3.scenarios[sim.scenario] || SIM_DATA.unit3.scenarios[0];
+      const isThird = [`He`, `She`, `It`].includes(sim.pronoun);
+      const auxMap = { I: `am`, You: `are`, He: `is`, She: `is`, It: `is`, We: `are`, They: `are` };
+
+      let simTokens = [];
+      let transAr = ``;
+      let transEn = ``;
+      if (sim.mode === `temp`) {
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `aux`, text: auxMap[sim.pronoun] },
+          { role: `verb`, text: sc.temp.verb },
+          { role: `comp`, text: sc.temp.comp }
+        ];
+        transAr = sc.arTemp;
+        transEn = `Temporary / around now / or 'too often' with always.`;
+      } else {
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `verb`, text: isThird ? sc.perm.verbS : sc.perm.verbBase },
+          { role: `comp`, text: sc.perm.comp }
+        ];
+        transAr = sc.arPerm;
+        transEn = `Permanent / general truth / or 'every time' with always.`;
+      }
+
+      const timelineSvg = tStep === 0
+        ? `
+          <rect x="180" y="34" width="240" height="26" rx="6" fill="var(--secondary-soft)" stroke="var(--data-2)" stroke-width="2" />
+          <text x="300" y="52" fill="var(--tertiary)" font-size="13" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">TEMP: I'm living with friends (until I find a flat)</text>
+          <line x1="60" y1="86" x2="540" y2="86" stroke="var(--data-1)" stroke-width="4" stroke-linecap="round" />
+          <text x="300" y="78" fill="var(--data-1)" font-size="13" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">PERM: My parents live in London (all their lives)</text>
+        `
+        : `
+          ${[65, 110, 155, 200, 245, 290, 335, 380, 425, 470, 515].map((cx) => `<circle cx="${cx}" cy="44" r="6" fill="var(--data-4)" />`).join(``)}
+          <text x="300" y="28" fill="var(--data-4)" font-size="12.5" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">I'm always losing things! (too often / complaint)</text>
+          ${[95, 200, 300, 405, 505].map((cx) => `<circle cx="${cx}" cy="86" r="6" fill="var(--data-3)" />`).join(``)}
+          <text x="300" y="72" fill="var(--data-3)" font-size="12.5" font-weight="700" font-family="var(--font-latin)" text-anchor="middle">I always go to work by car (regularly, every time)</text>
+        `;
+
+      return `
+        <header class="hero-header">
+          <div class="dossier-bar">
+            <span class="dossier-pill">UNIT 03</span>
+            <span class="dossier-meta">PRESENT CONTINUOUS AND PRESENT SIMPLE 1</span>
+          </div>
+          <h1 class="hero-title">${t(`الوحدة 3: المضارع المستمر والبسيط (الجزء 1)`, `Unit 3: Present Continuous & Present Simple 1`)}</h1>
+          <p class="standfirst">${t(`التمييز الدقيق بين المواقف المؤقتة والدائمة، والفرق بين "always do" و"am always doing".`, `Distinguishing temporary vs. permanent situations, and "always do" vs. "am always doing".`)}</p>
+        </header>
+
+        <section class="section-block" id="sec-concept">
+          <div class="section-heading-row">
+            <span class="index-num">01</span>
+            <h2 class="section-heading">${t(`المقارنة الجوهرية (3A)`, `Core Comparison (3A)`)}</h2>
+          </div>
+          <div class="figure-card table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>${tInline(`المضارع المستمر (I am doing)`, `Present Continuous (I am doing)`)}</th>
+                  <th>${tInline(`المضارع البسيط (I do)`, `Present Simple (I do)`)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${enSpan(`The water is boiling. Can you turn it off?`)}<br><small>${tInline(`يغلي الآن في هذه اللحظة`, `happening right now`)}</small></td>
+                  <td>${enSpan(`Water boils at 100 degrees Celsius.`)}<br><small>${tInline(`حقيقة علمية عامة`, `general truth`)}</small></td>
+                </tr>
+                <tr>
+                  <td>${enSpan(`Listen! What language are they speaking?`)}<br><small>${tInline(`يتحدثون الآن`, `speaking right now`)}</small></td>
+                  <td>${enSpan(`Excuse me, do you speak English?`)}<br><small>${tInline(`القدرة على اللغة بشكل عام`, `general ability`)}</small></td>
+                </tr>
+                <tr>
+                  <td>${enSpan(`I'm getting hungry. Let's go and eat.`)}<br><small>${tInline(`أشعر بالجوع الآن (تغيّر)`, `getting hungry now`)}</small></td>
+                  <td>${enSpan(`I always get hungry in the afternoon.`)}<br><small>${tInline(`عادة تتكرر كل عصر`, `repeated habit`)}</small></td>
+                </tr>
+                <tr>
+                  <td>${enSpan(`The population of the world is increasing very fast.`)}<br><small>${tInline(`تغيّر مستمر حول الحاضر`, `ongoing change`)}</small></td>
+                  <td>${enSpan(`Every day the population increases by about 200,000.`)}<br><small>${tInline(`معدل متكرر كل يوم`, `daily repeated rate`)}</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-form">
+          <div class="section-heading-row">
+            <span class="index-num">02</span>
+            <h2 class="section-heading">${t(`المؤقت مقابل الدائم، وقاعدة Always (3A & 3B)`, `Temporary vs. Permanent & Always (3A & 3B)`)}</h2>
+          </div>
+          <div class="two-col">
+            <div class="figure-card">
+              <span class="tag-chip">${tInline(`مؤقت مقابل دائم`, `Temporary vs. Permanent`)}</span>
+              <p class="en-line"><strong>Temp:</strong> I<strong>'m living</strong> with some friends until I find a place of my own.<br><strong>Perm:</strong> My parents <strong>live</strong> in London. They have lived there all their lives.</p>
+              <p style="margin:0;">${t(`المستمر للمواقف المؤقتة (حتى لو استمرت أسابيع)، والبسيط للمواقف الدائمة المستقرة.`, `Continuous for temporary situations; Simple for permanent situations.`)}</p>
+            </div>
+            <div class="figure-card">
+              <span class="tag-chip">${tInline(`قاعدة Always (3B)`, `Always Rule (3B)`)}</span>
+              <p class="en-line"><strong>Every time:</strong> I <strong>always go</strong> to work by car.<br><strong>Too often:</strong> I<strong>'m always losing</strong> things! / He<strong>'s always complaining</strong>.</p>
+              <p style="margin:0;">${t(`صيغة ${enSpan("I'm always doing")} لا تعني "في كل مرة"، بل تعني: "أفعل ذلك كثيراً جداً وبشكل مفرط أو مزعج!".`, `"I'm always doing" means "I do it too often / more often than normal" (often annoyance).`)}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-timeline">
+          <div class="section-heading-row">
+            <span class="index-num">03</span>
+            <h2 class="section-heading">${t(`المخطط الزمني المقارن`, `Comparative Timeline`)}</h2>
+          </div>
+          <div class="timeline-box">
+            <div class="pill-row">
+              <button type="button" class="chip-btn ${tStep === 0 ? `active` : ``}" onclick="setTimelineStep('unit3', 0)">${tInline(`مؤقت مقابل دائم`, `Temporary vs. Permanent`)}</button>
+              <button type="button" class="chip-btn ${tStep === 1 ? `active` : ``}" onclick="setTimelineStep('unit3', 1)">${tInline(`always do مقابل am always doing`, `always do vs. am always doing`)}</button>
+            </div>
+            <div class="timeline-svg-wrap">
+              <svg viewBox="0 0 600 155" aria-label="Unit 3 Comparative Timeline">
+                <line x1="30" y1="115" x2="570" y2="115" stroke="var(--outline-variant)" stroke-width="2" />
+                <line x1="300" y1="14" x2="300" y2="132" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4" />
+                <text x="60" y="138" fill="var(--on-surface-variant)" font-size="13" font-family="var(--font-mono)" text-anchor="middle">PAST</text>
+                <text x="300" y="149" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="var(--font-mono)" text-anchor="middle">NOW</text>
+                <text x="540" y="138" fill="var(--on-surface-variant)" font-size="13" font-family="var(--font-mono)" text-anchor="middle">FUTURE</text>
+                ${timelineSvg}
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-sim">
+          <div class="section-heading-row">
+            <span class="index-num">04</span>
+            <h2 class="section-heading">${t(`محاكي المقارنة الفورية`, `Interactive Contrast Switcher`)}</h2>
+          </div>
+          <div class="figure-card">
+            ${renderLegend()}
+            <div class="sim-controls">
+              <div>
+                <span class="control-label">${tInline(`الفاعل:`, `Pronoun:`)}</span>
+                <div class="pill-row">
+                  ${PRONOUNS.map((p) => `<button type="button" class="chip-btn ${sim.pronoun === p ? `active` : ``}" onclick="updateSim('unit3','pronoun','${p}')">${p}</button>`).join(``)}
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <span class="control-label">${tInline(`اختر الزمن والمعنى:`, `Select Tense & Meaning:`)}</span>
+                  <div class="pill-row">
+                    <button type="button" class="chip-btn ${sim.mode === `temp` ? `active` : ``}" onclick="updateSim('unit3','mode','temp')">${tInline(`مضارع مستمر (مؤقت / مفرط)`, `Continuous (Temp / Too often)`)}</button>
+                    <button type="button" class="chip-btn ${sim.mode === `perm` ? `active` : ``}" onclick="updateSim('unit3','mode','perm')">${tInline(`مضارع بسيط (دائم / معتاد)`, `Simple (Permanent / Regular)`)}</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="control-label">${tInline(`السياق:`, `Scenario:`)}</span>
+                  <div class="pill-row">
+                    ${SIM_DATA.unit3.scenarios.map((s, idx) => `<button type="button" class="chip-btn ${sim.scenario === idx ? `active` : ``}" onclick="updateSim('unit3','scenario',${idx})">${tInline(s.arLabel, s.enLabel)}</button>`).join(``)}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sim-stage">
+              ${renderTokenRow(simTokens, transAr, transEn)}
+            </div>
+          </div>
+        </section>
+
+        ${renderExercisesSection(`unit3`, `05`)}
+        ${renderQuizSection(`unit3`, `06`)}
+        ${renderUnitFooterNav(`unit2`, `unit4`, `الوحدة 4: أفعال الحالة`, `Unit 4: State Verbs`)}
+      `;
+    }
+
+    function renderUnit4() {
+      const selectedKey = appState.timelineStep.unit4 || `think`;
+      const explorerItems = {
+        think: {
+          titleAr: `الفعل think (رأي مقابل تفكير حالي)`,
+          titleEn: `think (Opinion vs. Considering)`,
+          simpleEx: `I think Mary is Canadian. / What do you think of my plan?`,
+          contEx: `I'm thinking about what happened. / Nicky is thinking of giving up her job.`,
+          ruleAr: `إذا كان معناه «يعتقد / لديه رأي»، فلا يُستعمل مستمراً أبداً. أما إذا كان معناه «يفكر في أمر أو يدرس قراراً»، فيصح المستمر.`,
+          ruleEn: `When 'think' = 'believe/have an opinion', never use -ing. When 'think' = 'consider', continuous is possible.`
+        },
+        perception: {
+          titleAr: `أفعال الحواس: see, hear, smell, taste`,
+          titleEn: `Perception verbs: see, hear, smell, taste`,
+          simpleEx: `Do you see that man over there? / This room smells. / I can hear a strange noise.`,
+          contEx: `✕ Are you seeing that man? (خطأ للرؤية البصرية!)`,
+          ruleAr: `مع الحواس نستخدم المضارع البسيط (أو can + المصدر). لا نقول I am seeing بمعنى أرى بعيني.`,
+          ruleEn: `Normally use Present Simple (or 'can + verb') with see, hear, smell, taste.`
+        },
+        lookfeel: {
+          titleAr: `الفعلان look و feel`,
+          titleEn: `look and feel`,
+          simpleEx: `You look well today. / How do you feel now? / I usually feel tired in the morning.`,
+          contEx: `You're looking well today. / How are you feeling now?`,
+          ruleAr: `عند السؤال أو الوصف «الآن» يصح البسيط والمستمر معاً! لكن للعادة (usually) نستخدم البسيط فقط.`,
+          ruleEn: `Either Simple or Continuous is fine for right now, EXCEPT for habits ('usually feel', not 'am usually feeling').`
+        },
+        bebeing: {
+          titleAr: `الفرق بين He is و He is being`,
+          titleEn: `He is vs. He is being`,
+          simpleEx: `He is very selfish. (طبعه الدائم) / It is hot today. / Sarah is very tired.`,
+          contEx: `He's being so selfish today. (يتصرف بأنانية الآن فقط) / I'm being very careful.`,
+          ruleAr: `am/is/are being تُستخدم فقط للسلوك الإرادي المؤقت الآن؛ ولا تُستخدم أبداً للطقس أو المشاعر أو الصفات غير الإرادية (مثل tired, hot).`,
+          ruleEn: `'is being' = behaving this way right now (controllable behavior only). Never say 'is being tired' or 'is being hot'.`
+        }
+      };
+      const exp = explorerItems[selectedKey] || explorerItems.think;
+
+      const sim = appState.simState.unit4;
+      const vObj = SIM_DATA.unit4.verbs.find((v) => v.key === sim.verb) || SIM_DATA.unit4.verbs[0];
+      const isThird = [`He`, `She`, `It`].includes(sim.pronoun);
+      const auxMap = { I: `am`, You: `are`, He: `is`, She: `is`, It: `is`, We: `are`, They: `are` };
+
+      let simTokens = [];
+      let expText = ``;
+      if (sim.mode === `state`) {
+        const vWord = vObj.key === `be`
+          ? (sim.pronoun === `I` ? `am` : isThird ? `is` : `are`)
+          : (isThird ? vObj.state.vS : vObj.state.vBase);
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `verb`, text: vWord },
+          { role: `comp`, text: vObj.state.comp }
+        ];
+        expText = t(vObj.state.arExplain, vObj.state.enExplain);
+      } else {
+        simTokens = [
+          { role: `subj`, text: sim.pronoun },
+          { role: `aux`, text: auxMap[sim.pronoun] },
+          { role: `verb`, text: vObj.action.vIng },
+          { role: `comp`, text: vObj.action.comp }
+        ];
+        expText = t(vObj.action.arExplain, vObj.action.enExplain);
+      }
+
+      return `
+        <header class="hero-header">
+          <div class="dossier-bar">
+            <span class="dossier-pill">UNIT 04</span>
+            <span class="dossier-meta">PRESENT CONTINUOUS AND PRESENT SIMPLE 2</span>
+          </div>
+          <h1 class="hero-title">${t(`الوحدة 4: أفعال الحالة والأفعال الخاصة`, `Unit 4: State Verbs & Special Cases`)}</h1>
+          <p class="standfirst">${t(`الأفعال التي لا تُستخدم في الاستمرار، وفروق المعنى في think وsee وlook/feel وbe being.`, `Verbs not normally used in continuous forms, plus think, see, look/feel, and be being.`)}</p>
+        </header>
+
+        <section class="section-block" id="sec-concept">
+          <div class="section-heading-row">
+            <span class="index-num">01</span>
+            <h2 class="section-heading">${t(`أفعال الحالة غير المستمرة (4A)`, `Non-Continuous State Verbs (4A)`)}</h2>
+          </div>
+          <div class="figure-card">
+            <p style="margin:0;">
+              ${t(`الأفعال التي تعبّر عن حالة ذهنية أو شعور أو ملكية أو إدراك لا تُستخدم عادة في المضارع المستمر (لا نضيف لها -ing حتى لو كانت الآن):`,
+                `Some verbs are not normally used in continuous forms, even when talking about right now:`)}
+            </p>
+            <div class="card-grid">
+              <div class="aside-box">
+                <strong>${tInline(`الرغبة والتفضيل:`, `Desire & Preference:`)}</strong>
+                <div>${enSpan(`like · want · need · prefer`)}</div>
+                <small>${enSpan(`I'm hungry. I want something to eat.`)} ✓</small>
+              </div>
+              <div class="aside-box">
+                <strong>${tInline(`المعرفة والإدراك:`, `Knowledge & Mind:`)}</strong>
+                <div>${enSpan(`know · realise · suppose · mean · understand · believe · remember`)}</div>
+                <small>${enSpan(`Do you understand what I mean?`)} ✓</small>
+              </div>
+              <div class="aside-box">
+                <strong>${tInline(`الملكية والمظهر:`, `Possession & Seeming:`)}</strong>
+                <div>${enSpan(`belong · fit · contain · consist · seem`)}</div>
+                <small>${enSpan(`Anna doesn't seem very happy at the moment.`)} ✓</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-form">
+          <div class="section-heading-row">
+            <span class="index-num">02</span>
+            <h2 class="section-heading">${t(`ملخص الحالات الخاصة (4B – 4E)`, `Special Verbs Summary (4B – 4E)`)}</h2>
+          </div>
+          <div class="figure-card table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>${tInline(`الفعل`, `Verb`)}</th>
+                  <th>${tInline(`متى نستخدم البسيط؟`, `When Present Simple?`)}</th>
+                  <th>${tInline(`متى يصح المستمر؟`, `When Continuous?`)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>think</strong></td>
+                  <td>${t(`رأي / اعتقاد: ${enSpan('I think she is right.')}`, `Opinion/belief: I think she is right.`)}</td>
+                  <td>${t(`عملية تفكير/تأمل: ${enSpan("I'm thinking of quitting.")}`, `Considering: I'm thinking of quitting.`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>see, hear, smell, taste</strong></td>
+                  <td>${t(`الحواس (أو مع can): ${enSpan('Do you see him? / I can hear...')}`, `Perception (or with can): Do you see him?`)}</td>
+                  <td>${t(`ممنوع للحواس (فقط seeing بمعنى مقابلة موعد)`, `Not for senses (only 'seeing' = meeting someone)`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>look, feel</strong></td>
+                  <td>${t(`الآن أو كعادة: ${enSpan('You look well / I usually feel tired.')}`, `Now or habits: You look well / I usually feel...`)}</td>
+                  <td>${t(`الآن فقط (لا للعادات): ${enSpan("You're looking well today.")}`, `Right now only: You're looking well today.`)}</td>
+                </tr>
+                <tr>
+                  <td><strong>be / be being</strong></td>
+                  <td>${t(`طبع دائم أو حالة لاإرادية: ${enSpan('He is selfish. / Sarah is tired.')}`, `Permanent/non-deliberate: He is selfish / tired.`)}</td>
+                  <td>${t(`تصرف إرادي مؤقت الآن: ${enSpan("He's being selfish today.")}`, `Temporary deliberate behavior: He's being selfish.`)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-timeline">
+          <div class="section-heading-row">
+            <span class="index-num">03</span>
+            <h2 class="section-heading">${t(`مستكشف أفعال الحالة التفاعلي`, `Interactive State-Verb Explorer`)}</h2>
+          </div>
+          <div class="timeline-box">
+            <div class="pill-row">
+              <button type="button" class="chip-btn ${selectedKey === `think` ? `active` : ``}" onclick="setTimelineStep('unit4', 'think')">think</button>
+              <button type="button" class="chip-btn ${selectedKey === `perception` ? `active` : ``}" onclick="setTimelineStep('unit4', 'perception')">see / hear / smell</button>
+              <button type="button" class="chip-btn ${selectedKey === `lookfeel` ? `active` : ``}" onclick="setTimelineStep('unit4', 'lookfeel')">look / feel</button>
+              <button type="button" class="chip-btn ${selectedKey === `bebeing` ? `active` : ``}" onclick="setTimelineStep('unit4', 'bebeing')">is / is being</button>
+            </div>
+            <div class="figure-card" style="background: var(--background);">
+              <h3 style="margin:0; font-family:var(--font-headline);">${tInline(exp.titleAr, exp.titleEn)}</h3>
+              <p style="margin:0;">${t(exp.ruleAr, exp.ruleEn)}</p>
+              <div class="two-col">
+                <div class="callout-positive">
+                  <strong>${tInline(`المضارع البسيط:`, `Present Simple:`)}</strong>
+                  <div dir="ltr" style="font-family:var(--font-latin); margin-top:4px;">${exp.simpleEx}</div>
+                </div>
+                <div class="aside-box">
+                  <strong>${tInline(`المضارع المستمر:`, `Present Continuous:`)}</strong>
+                  <div dir="ltr" style="font-family:var(--font-latin); margin-top:4px;">${exp.contEx}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="sec-sim">
+          <div class="section-heading-row">
+            <span class="index-num">04</span>
+            <h2 class="section-heading">${t(`محاكي تحوّل المعنى في الوحدة 4`, `Unit 4 Meaning-Shift Simulator`)}</h2>
+          </div>
+          <div class="figure-card">
+            ${renderLegend()}
+            <div class="sim-controls">
+              <div>
+                <span class="control-label">${tInline(`الفاعل:`, `Subject:`)}</span>
+                <div class="pill-row">
+                  ${PRONOUNS.map((p) => `<button type="button" class="chip-btn ${sim.pronoun === p ? `active` : ``}" onclick="updateSim('unit4','pronoun','${p}')">${p}</button>`).join(``)}
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <span class="control-label">${tInline(`اختر الفعل:`, `Choose Verb:`)}</span>
+                  <div class="pill-row">
+                    ${SIM_DATA.unit4.verbs.map((v) => `<button type="button" class="chip-btn ${sim.verb === v.key ? `active` : ``}" onclick="updateSim('unit4','verb','${v.key}')">${tInline(v.arLabel, v.enLabel)}</button>`).join(``)}
+                  </div>
+                </div>
+                <div>
+                  <span class="control-label">${tInline(`الاستخدام:`, `Usage Mode:`)}</span>
+                  <div class="pill-row">
+                    <button type="button" class="chip-btn ${sim.mode === `state` ? `active` : ``}" onclick="updateSim('unit4','mode','state')">${tInline(`معنى الحالة (بسيط)`, `State Meaning (Simple)`)}</button>
+                    <button type="button" class="chip-btn ${sim.mode === `action` ? `active` : ``}" onclick="updateSim('unit4','mode','action')">${tInline(`معنى الحدث/السلوك (مستمر)`, `Action/Behavior (Continuous)`)}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sim-stage">
+              ${renderTokenRow(simTokens, vObj.arLabel, vObj.enLabel)}
+              <div class="sim-explain">${expText}</div>
+            </div>
+          </div>
+        </section>
+
+        ${renderExercisesSection(`unit4`, `05`)}
+        ${renderQuizSection(`unit4`, `06`)}
+        ${renderUnitFooterNav(`unit3`, `exam`, `الاختبار الشامل (الوحدات 1–4)`, `Comprehensive Exam (Units 1–4)`)}
+      `;
+    }
+
+    function renderExercisesSection(unitId, secIndex) {
+      const list = EXERCISES[unitId] || [];
+      const cards = list.map((ex, idx) => {
+        const res = appState.exResults[ex.id];
+        const statusCls = res && res.checked ? (res.correct ? `is-correct` : `is-wrong`) : ``;
+        const typeLabel = ex.type === `gap`
+          ? tInline(`إكمال فراغ`, `Fill in the blank`)
+          : ex.type === `error`
+            ? tInline(`تصحيح خطأ`, `Error correction`)
+            : tInline(`تكوين جملة`, `Sentence building`);
+
+        let controlsHtml = ``;
+        if (ex.type === `gap` || ex.type === `build`) {
+          const val = appState.exInputs[ex.id] || ``;
+          const noteHtml = ex.singlePromptNote
+            ? `<small style="color:var(--on-surface-variant);">${tInline(ex.singlePromptNote, ex.singlePromptNoteEn)}</small>`
+            : ``;
+          controlsHtml = `
+            ${noteHtml}
+            <div class="input-row">
+              <div class="field-group">
+                <label class="control-label" for="input-${ex.id}">${tInline(`إجابتك بالإنجليزية:`, `Your answer:`)}</label>
+                <input type="text" class="text-input" id="input-${ex.id}" value="${val.replace(/"/g, `&quot;`)}" oninput="updateExInput('${ex.id}', this.value)">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="checkExercise('${unitId}', '${ex.id}')">
+                ${tInline(`تحقق`, `Check`)}
+              </button>
+            </div>
+          `;
+        } else if (ex.type === `error`) {
+          const chosen = appState.exInputs[ex.id];
+          controlsHtml = `
+            <div class="mcq-options">
+              ${ex.options.map((opt) => {
+                let optCls = chosen === opt.val ? `selected` : ``;
+                if (res && res.checked) {
+                  if (opt.val === ex.correctOpt) optCls = `opt-correct`;
+                  else if (chosen === opt.val) optCls = `opt-wrong`;
+                }
+                return `
+                  <button type="button" class="mcq-opt-btn ${optCls}" onclick="selectErrorOption('${unitId}', '${ex.id}', '${opt.val}')">
+                    <span>${tInline(opt.ar, opt.en)}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+          `;
+        }
+
+        let feedbackHtml = ``;
+        if (res && res.checked) {
+          feedbackHtml = `
+            <div class="feedback-box ${res.correct ? `feedback-ok` : `feedback-err`}">
+              <strong>${res.correct ? tInline(`إجابة صحيحة!`, `Correct!`) : tInline(`تحتاج مراجعة.`, `Needs review.`)}</strong>
+              ${ex.model ? ` — ${tInline(`الإجابة النموذجية:`, `Model answer:`)} ${enSpan(ex.model)}` : ``}
+              <div style="margin-top:4px;">${t(ex.expAr, ex.expEn)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="exercise-card ${statusCls}">
+            <div class="ex-header">
+              <span class="index-num">E${idx + 1}</span>
+              <span class="ex-type-tag">${typeLabel}</span>
+            </div>
+            <p class="ex-prompt">${t(ex.promptAr, ex.promptEn)}</p>
+            <div class="en-line">${ex.sentence}</div>
+            ${controlsHtml}
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <section class="section-block" id="sec-exercises">
+          <div class="section-heading-row" style="justify-content:space-between; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <span class="index-num">${secIndex}</span>
+              <h2 class="section-heading">${t(`تمارين الكتاب التفاعلية والتصحيح الفوري`, `Interactive Textbook Exercises`)}</h2>
+            </div>
+            <button type="button" class="btn btn-accent" onclick="checkAllUnitExercises('${unitId}')">
+              <i data-lucide="check-check" width="16" height="16"></i>
+              <span>${tInline(`تصحيح جميع التمارين`, `Check All Exercises`)}</span>
+            </button>
+          </div>
+          ${cards}
+        </section>
+      `;
+    }
+
+    function renderQuizSection(unitId, secIndex) {
+      const qList = QUIZZES[unitId] || [];
+      const submitted = Boolean(appState.quizSubmitted[unitId]);
+      const score = qList.filter((q) => appState.quizAnswers[q.id] === q.ans).length;
+      const pct = Math.round((score / qList.length) * 100);
+
+      let bannerHtml = ``;
+      if (submitted) {
+        bannerHtml = `
+          <div class="score-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <strong>${tInline(`نتيجة اختبار الوحدة: ${score} من ${qList.length} (${pct}%)`, `Unit Quiz Score: ${score} / ${qList.length} (${pct}%)`)}</strong>
+              <button type="button" class="btn btn-secondary" onclick="retryUnitQuiz('${unitId}')">
+                ${tInline(`إعادة الاختبار`, `Retry Quiz`)}
+              </button>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%; background:${pct >= 80 ? `var(--positive)` : pct >= 60 ? `var(--data-2)` : `var(--error)`};"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      const qCards = qList.map((q, idx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isCorrect = submitted && chosen === q.ans;
+        const isWrong = submitted && chosen !== q.ans;
+        return `
+          <div class="exercise-card ${isCorrect ? `is-correct` : isWrong ? `is-wrong` : ``}">
+            <div class="ex-header">
+              <span class="index-num">Q${idx + 1}</span>
+              <span class="ex-type-tag">${tInline(`اختيار من متعدد`, `Multiple Choice`)}</span>
+            </div>
+            <div class="en-line">${q.qEn}</div>
+            ${appState.lang !== `en` ? `<p class="example-trans">${q.qAr}</p>` : ``}
+            <div class="mcq-options">
+              ${q.opts.map((opt, oIdx) => {
+                let cls = chosen === oIdx ? `selected` : ``;
+                if (submitted) {
+                  if (oIdx === q.ans) cls = `opt-correct`;
+                  else if (chosen === oIdx) cls = `opt-wrong`;
+                }
+                return `
+                  <button type="button" class="mcq-opt-btn ${cls}" ${submitted ? `disabled` : ``} onclick="selectQuizOption('${q.id}', ${oIdx})" dir="ltr">
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${submitted ? `
+              <div class="feedback-box ${isCorrect ? `feedback-ok` : `feedback-err`}">
+                <strong>${isCorrect ? tInline(`صحيح!`, `Correct!`) : tInline(`الإجابة الصحيحة:`, `Correct answer:`)} ${enSpan(q.opts[q.ans])}</strong>
+                <div style="margin-top:4px;">${t(q.expAr, q.expEn)}</div>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <section class="section-block" id="sec-quiz">
+          <div class="section-heading-row">
+            <span class="index-num">${secIndex}</span>
+            <h2 class="section-heading">${t(`اختبار الوحدة التقييمي`, `Unit Mastery Quiz`)}</h2>
+          </div>
+          ${bannerHtml}
+          ${qCards}
+          ${!submitted ? `
+            <div>
+              <button type="button" class="btn btn-primary" onclick="submitUnitQuiz('${unitId}')">
+                <i data-lucide="award" width="18" height="18"></i>
+                <span>${tInline(`تسليم اختبار الوحدة وعرض النتيجة`, `Submit Unit Quiz`)}</span>
+              </button>
+            </div>
+          ` : ``}
+        </section>
+      `;
+    }
+
+    function renderFinalExam() {
+      const submitted = appState.examSubmitted;
+      const total = FINAL_EXAM.length;
+      const score = FINAL_EXAM.filter((q) => appState.examAnswers[q.id] === q.ans).length;
+      const pct = Math.round((score / total) * 100);
+
+      let summaryHtml = ``;
+      if (submitted) {
+        const tier = pct >= 85
+          ? tInline(`ممتاز — إتقان كامل لقواعد الوحدات 1–4`, `Excellent — Complete Mastery`)
+          : pct >= 65
+            ? tInline(`جيد جداً — مراجعة بسيطة ستوصلك للكمال`, `Very Good — Almost Mastered`)
+            : tInline(`يُنصح بمراجعة الوحدات ذات النسبة الأقل`, `Review Recommended`);
+
+        const unitBars = [`unit1`, `unit2`, `unit3`, `unit4`].map((uid, idx) => {
+          const qs = FINAL_EXAM.filter((q) => q.unit === uid);
+          const sc = qs.filter((q) => appState.examAnswers[q.id] === q.ans).length;
+          const upct = Math.round((sc / qs.length) * 100);
+          return `
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+                <span>${tInline(`الوحدة ${idx + 1}`, `Unit ${idx + 1}`)}</span>
+                <span>${sc}/${qs.length} (${upct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${upct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+
+        summaryHtml = `
+          <div class="score-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <div>
+                <div class="progress-pct" style="font-size:1.75rem;">${score} / ${total} (${pct}%)</div>
+                <strong>${tier}</strong>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="retryFinalExam()">
+                ${tInline(`إعادة الاختبار الشامل`, `Retake Comprehensive Exam`)}
+              </button>
+            </div>
+            <div class="progress-track" style="height:12px;">
+              <div class="progress-fill" style="width:${pct}%; background:${pct >= 80 ? `var(--positive)` : pct >= 60 ? `var(--data-2)` : `var(--error)`};"></div>
+            </div>
+            <div class="card-grid">${unitBars}</div>
+          </div>
+        `;
+      }
+
+      const cards = FINAL_EXAM.map((q, idx) => {
+        const chosen = appState.examAnswers[q.id];
+        const isCorrect = submitted && chosen === q.ans;
+        const isWrong = submitted && chosen !== q.ans;
+        return `
+          <div class="exercise-card ${isCorrect ? `is-correct` : isWrong ? `is-wrong` : ``}">
+            <div class="ex-header">
+              <span class="index-num">${idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
+              <span class="ex-type-tag">${q.unit.toUpperCase()}</span>
+            </div>
+            <div class="en-line">${q.qEn}</div>
+            ${appState.lang !== `en` ? `<p class="example-trans">${q.qAr}</p>` : ``}
+            <div class="mcq-options">
+              ${q.opts.map((opt, oIdx) => {
+                let cls = chosen === oIdx ? `selected` : ``;
+                if (submitted) {
+                  if (oIdx === q.ans) cls = `opt-correct`;
+                  else if (chosen === oIdx) cls = `opt-wrong`;
+                }
+                return `
+                  <button type="button" class="mcq-opt-btn ${cls}" ${submitted ? `disabled` : ``} onclick="selectExamOption('${q.id}', ${oIdx})" dir="ltr">
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${submitted ? `
+              <div class="feedback-box ${isCorrect ? `feedback-ok` : `feedback-err`}">
+                <strong>${isCorrect ? tInline(`إجابة صحيحة!`, `Correct!`) : tInline(`الإجابة الصحيحة:`, `Correct answer:`)} ${enSpan(q.opts[q.ans])}</strong>
+                <div style="margin-top:var(--space-xs);">${t(q.expAr, q.expEn)}</div>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <header class="hero-header">
+          <div class="dossier-bar">
+            <span class="dossier-pill">${tInline(`التقييم النهائي`, `FINAL EXAM`)}</span>
+            <span class="dossier-meta">UNITS 1–4 · 16 QUESTIONS</span>
+          </div>
+          <h1 class="hero-title">${t(`الاختبار الشامل للوحدات 1 إلى 4`, `Comprehensive Exam: Units 1 to 4`)}</h1>
+          <p class="standfirst">${t(`16 سؤالاً متدرجاً تختبر فهمك الدقيق للفروق بين المضارع المستمر والبسيط وأفعال الحالة.`, `16 questions testing Present Continuous, Present Simple, contrasts, and state verbs.`)}</p>
+        </header>
+
+        ${summaryHtml}
+        <section class="section-block">${cards}</section>
+        ${!submitted ? `
+          <div>
+            <button type="button" class="btn btn-primary" onclick="submitFinalExam()">
+              <i data-lucide="award" width="18" height="18"></i>
+              <span>${tInline(`اعتماد الإجابات وإظهار التقييم النهائي`, `Submit & Grade Comprehensive Exam`)}</span>
+            </button>
+          </div>
+        ` : ``}
+        ${renderUnitFooterNav(`unit4`, `overview`, `العودة إلى النظرة العامة`, `Back to Overview`)}
+      `;
+    }
+
+    function renderUnitFooterNav(prevId, nextId, nextAr, nextEn) {
+      return `
+        <div class="unit-footer-nav">
+          <div>
+            ${prevId ? `
+              <button type="button" class="btn btn-secondary" onclick="selectView('${prevId}')">
+                <span>${tInline(`الوحدة السابقة`, `Previous Unit`)}</span>
+              </button>
+            ` : ``}
+          </div>
+          <div>
+            ${nextId ? `
+              <button type="button" class="btn btn-primary" onclick="selectView('${nextId}')">
+                <span>${tInline(nextAr, nextEn)}</span>
+              </button>
+            ` : ``}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMain() {
+      const main = document.getElementById(`main-canvas`);
+      if (!main) return;
+      const v = appState.activeView;
+      if (v === `unit1`) main.innerHTML = renderUnit1();
+      else if (v === `unit2`) main.innerHTML = renderUnit2();
+      else if (v === `unit3`) main.innerHTML = renderUnit3();
+      else if (v === `unit4`) main.innerHTML = renderUnit4();
+      else if (v === `exam`) main.innerHTML = renderFinalExam();
+      else main.innerHTML = renderOverview();
+
+      const topTitle = document.getElementById(`topbar-title`);
+      if (topTitle) {
+        topTitle.textContent = tInline(`المدرس التفاعلي لقواعد اللغة الإنجليزية (الوحدات 1–4)`, `Interactive English Grammar Tutor (Units 1–4)`);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderMain();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      document.documentElement.lang = (appState.lang === `en` ? `en` : `ar`);
+      document.documentElement.dir = (appState.lang === `en` ? `ltr` : `rtl`);
+      [`ar`, `en`, `bi`].forEach((code) => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (btn) btn.classList.toggle(`active`, code === appState.lang);
+      });
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
